@@ -54,12 +54,7 @@ export default function Hero({ sectionRef, onNavigate }) {
           <span className={styles.cornerBR} />
         </div>
 
-        <div className={styles.bottomHud}>
-          <span className={styles.hudLabel}>{hero.frameLabel}</span>
-          <div className={styles.progressTrack}>
-            <span ref={progressRef} className={styles.progressFill} />
-          </div>
-        </div>
+        
       </div>
 
       <section

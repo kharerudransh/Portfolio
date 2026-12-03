@@ -15,12 +15,14 @@ import FeaturedWork from './sections/FeaturedWork/FeaturedWork';
 import Archive from './sections/Archive/Archive';
 import Education from './sections/Education/Education';
 import Contact from './sections/Contact/Contact';
+import ScrollRail from './components/ScrollRail/ScrollRail';
 
 export default function App() {
   const appRef = useRef(null);
   const heroRef = useRef(null);
   const reducedMotion = useReducedMotion();
   const [introDone, setIntroDone] = useState(() => reducedMotion);
+  const [heroReady, setHeroReady] = useState(() => reducedMotion);
   const { scrollTo } = useSmoothScroll(reducedMotion);
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function App() {
     }
   }, [reducedMotion]);
 
-  useHeroDevelop(heroRef, reducedMotion, introDone);
+  useHeroDevelop(heroRef, reducedMotion, heroReady);
   useSectionReveals(appRef, reducedMotion);
 
   return (
@@ -38,6 +40,7 @@ export default function App() {
         {!introDone && (
           <IntroCurtain
             reducedMotion={reducedMotion}
+            onReveal={() => setHeroReady(true)}
             onComplete={() => setIntroDone(true)}
           />
         )}
@@ -45,6 +48,7 @@ export default function App() {
           {profile.ui.skipToContent}
         </a>
         <Menu onNavigate={scrollTo} />
+        <ScrollRail reducedMotion={reducedMotion} />
         <main id="main-content">
           <Hero sectionRef={heroRef} onNavigate={scrollTo} />
           <FeaturedWork projects={featuredProjects} />

@@ -1,0 +1,41 @@
+@use '../../styles/tokens' as *;
+
+.rail { position: fixed; top: 28vh; right: 1.9rem; height: 44vh; z-index: 36; pointer-events: none; }
+
+.track {
+  position: relative; width: 2px; height: 100%;
+  background-color: rgba($color-silver, 0.4);
+
+  &::before {
+    content: ''; position: absolute; top: 0; bottom: 0; right: 5px; width: 5px;
+    background: repeating-linear-gradient(to bottom, rgba($color-silver, 0.75) 0 1px, transparent 1px 12px);
+  }
+}
+
+.fill {
+  position: absolute; inset: 0;
+  background-color: $color-safelight;
+  box-shadow: 0 0 10px rgba($color-safelight, 0.7);
+  transform-origin: top center; transform: scaleY(0);
+}
+
+.marker {
+  position: absolute; top: 0; left: 50%; width: 9px; height: 9px;
+  background-color: $color-safelight;
+  box-shadow: 0 0 0 4px rgba($color-safelight, 0.2);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.count {
+  position: absolute; top: 50%; left: 50%; padding: 2px 6px;
+  font-family: $font-mono; font-size: 0.625rem; letter-spacing: 0.1em;
+  color: $color-paper; background-color: $color-ink;
+  border: 1px solid rgba($color-safelight, 0.6);
+  transform: rotate(-45deg) translate(calc(-100% - 18px), -50%);
+  transform-origin: 0 0;
+}
+
+@media (max-width: 767px) {
+  .rail { right: 0.3rem; }
+  .track::before, .count { display: none; }
+}

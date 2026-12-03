@@ -126,3 +126,11 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+// Hide the browser's default scrollbar (the custom rail shows progress)
+html {
+  scrollbar-width: none; // Firefox and current Chrome/Edge
+}
+
+html::-webkit-scrollbar {
+  display: none; // Safari and older Chrome/Edge
+}

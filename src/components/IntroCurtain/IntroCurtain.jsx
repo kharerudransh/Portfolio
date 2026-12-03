@@ -6,7 +6,7 @@ import { animConfig } from '../../animations/config';
 import { profile } from '../../content/profile';
 import styles from './IntroCurtain.module.scss';
 
-export default function IntroCurtain({ reducedMotion, onComplete }) {
+export default function IntroCurtain({ reducedMotion, onReveal,onComplete }) {
   const curtainRef = useRef(null);
   const firstRef = useRef(null);
   const secondRef = useRef(null);
@@ -89,10 +89,10 @@ export default function IntroCurtain({ reducedMotion, onComplete }) {
             ease: 'power2.out',
           }
         )
+        .call(() => onReveal?.(), null, `+=${animConfig.duration.introHold}`)
         .to(curtainRef.current, {
           yPercent: -100,
           duration: animConfig.duration.introCurtain,
-          delay: animConfig.duration.introHold,
           ease: 'power3.inOut',
         });
 
