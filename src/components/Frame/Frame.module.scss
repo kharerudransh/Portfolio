@@ -1,0 +1,57 @@
+// Contact-sheet Frame styling with viewfinder corner brackets and dark/paper themes.
+// Edit border spacing and corner bracket sizes here; colors come from _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.frame {
+  position: relative;
+  border: $border-width solid $color-border-dark;
+  background-color: $color-surface;
+  padding: $space-5;
+  @include viewfinder-corners($color-safelight, 12px, 2px);
+
+  @include up($bp-md) {
+    padding: $space-6;
+  }
+}
+
+.paper {
+  background-color: $color-paper-surface;
+  border-color: $color-border-light;
+  @include viewfinder-corners($color-deep-red, 12px, 2px);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+  padding-bottom: $space-4;
+  margin-bottom: $space-5;
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.paper .meta {
+  border-bottom-color: $color-border-light;
+}
+
+.number {
+  @include mono-label($color-amber);
+}
+
+.paper .number {
+  color: $color-deep-red;
+}
+
+.tag {
+  @include mono-label($color-silver);
+}
+
+.paper .tag {
+  color: $color-ink-secondary;
+}
+
+.body {
+  display: block;
+}

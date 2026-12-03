@@ -1,0 +1,68 @@
+// Typography classes and scale: Bricolage Grotesque 700, Inter 400/600, JetBrains Mono 400.
+// Edit typographic hierarchy and line-heights here.
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+h1,
+h2,
+h3,
+.t-heading {
+  font-family: $font-heading;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.t-hero {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: $text-hero-mobile;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+
+  @include up($bp-md) {
+    font-size: clamp(3.5rem, 6.2vw, $text-hero-desktop);
+  }
+}
+
+.t-section-title {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: $text-h2-mobile;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+
+  @include up($bp-md) {
+    font-size: $text-h2-desktop;
+  }
+}
+
+.t-frame-title {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: $text-h3-mobile;
+  line-height: 1.18;
+
+  @include up($bp-md) {
+    font-size: $text-h3-desktop;
+  }
+}
+
+.t-body {
+  font-family: $font-body;
+  font-weight: 400;
+  font-size: $text-body-mobile;
+  line-height: 1.65;
+
+  @include up($bp-md) {
+    font-size: $text-body-desktop;
+  }
+}
+
+.t-label {
+  @include mono-label($color-amber);
+}
+
+.t-label-paper {
+  @include mono-label($color-deep-red);
+}

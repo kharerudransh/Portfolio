@@ -1,0 +1,86 @@
+// Hero section styles: darkroom Ink canvas, restrained safelight wash (<10%), and 360px+ responsive type.
+// Edit spacing and safelight radial wash here using _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: $space-8 $space-9;
+  border-bottom: $border-width solid $color-border-dark;
+  overflow: hidden;
+}
+
+.safelightWash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-canvas;
+  background: radial-gradient(
+    circle at 82% 20%,
+    $color-safelight-tint 0%,
+    transparent 38%
+  );
+}
+
+.inner {
+  position: relative;
+  z-index: $z-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-5;
+}
+
+.topMeta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding-bottom: $space-4;
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.brandTag {
+  @include mono-label($color-silver);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.name {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: $color-paper;
+}
+
+.role {
+  @include mono-label($color-silver);
+  letter-spacing: 0.08em;
+}
+
+.headline {
+  max-width: 12ch;
+  color: $color-paper;
+}
+
+.subline {
+  max-width: 56ch;
+  color: $color-silver;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-3;
+  padding-top: $space-2;
+}

@@ -1,0 +1,113 @@
+// Global stylesheet: CSS reset, surface themes (Darkroom Ink vs Paper), accessibility skip-link, and header bar.
+// Edit page-wide structural styles here; section styles live in their own SCSS modules.
+@use 'tokens' as *;
+@use 'mixins' as *;
+@use 'typography';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto;
+  background-color: $color-ink;
+  color: $color-paper;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-weight: 400;
+  font-size: $text-body-mobile;
+  line-height: 1.65;
+  background-color: $color-ink;
+  color: $color-paper;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  @include up($bp-md) {
+    font-size: $text-body-desktop;
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: $space-4;
+  z-index: $z-skip-link;
+  padding: $space-3 $space-4;
+  background-color: $color-safelight;
+  color: $color-ink;
+  font-family: $font-mono;
+  font-size: $text-label;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: $space-4;
+  }
+}
+
+.surface-dark {
+  background-color: $color-ink;
+  color: $color-paper;
+  @include contact-sheet-bg($color-grid-dark);
+}
+
+.surface-paper {
+  background-color: $color-paper;
+  color: $color-ink;
+  @include contact-sheet-bg($color-grid-light);
+}
+
+.container {
+  @include container;
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

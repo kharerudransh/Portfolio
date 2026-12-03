@@ -1,0 +1,81 @@
+// Design tokens: colors, typography, spacing, radii, borders, and z-index layers.
+// Edit visual system values here; never hardcode colors or fonts outside this file.
+
+// Surface & Ink Palette ("The Darkroom")
+$color-ink: #12100e;
+$color-surface: #1c1916;
+$color-surface-elevated: #26221e;
+$color-paper: #f2ede4;
+$color-paper-surface: #e8e1d5;
+
+// Text Colors (WCAG AA compliant on respective surfaces)
+$color-silver: #ada498;
+$color-ink-secondary: #5e564e;
+
+// Accent & Safelight Colors (keep red under ~10% of screen area)
+$color-safelight: #f0604d;
+$color-safelight-hover: #f57867;
+$color-amber: #e9b567;
+$color-deep-red: #b5362a;
+
+// Hairlines & Borders
+$color-border-dark: rgba(242, 237, 228, 0.14);
+$color-border-dark-strong: rgba(242, 237, 228, 0.28);
+$color-border-light: rgba(18, 16, 14, 0.16);
+$color-border-light-strong: rgba(18, 16, 14, 0.34);
+$color-grid-dark: rgba(242, 237, 228, 0.04);
+$color-grid-light: rgba(18, 16, 14, 0.05);
+$color-amber-tint: rgba(233, 181, 103, 0.14);
+$color-safelight-tint: rgba(240, 96, 77, 0.14);
+
+// Typography Families
+$font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+$font-body: 'Inter', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+// Type Scale
+$text-hero-desktop: 5.5rem; // 88px
+$text-hero-mobile: 2.75rem; // 44px
+$text-h2-desktop: 3rem; // 48px
+$text-h2-mobile: 2rem; // 32px
+$text-h3-desktop: 1.625rem; // 26px
+$text-h3-mobile: 1.375rem; // 22px
+$text-body-desktop: 1.0625rem; // 17px
+$text-body-mobile: 1rem; // 16px
+$text-label: 0.8125rem; // 13px
+$text-xs: 0.75rem; // 12px
+
+// Spacing & Layout
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+$space-9: 6rem;
+$space-10: 8rem;
+
+$container-max: 76rem; // 1216px
+$gutter-mobile: 1.25rem; // 20px
+$gutter-desktop: 2.5rem; // 40px
+
+// Radii & Borders
+$radius-none: 0px;
+$radius-xs: 2px;
+$radius-sm: 4px;
+$border-width: 1px;
+
+// Breakpoints
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Z-Index Layers
+$z-canvas: 0;
+$z-content: 10;
+$z-header: 40;
+$z-menu: 60;
+$z-skip-link: 100;

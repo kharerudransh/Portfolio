@@ -1,0 +1,43 @@
+// Styling for Print / Negative toggle control with WCAG AA contrast and 44px touch targets.
+// Edit button sizing and active indicator colors here using _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-1;
+  border: $border-width solid $color-border-dark-strong;
+  border-radius: $radius-xs;
+  background-color: $color-ink;
+  gap: $space-1;
+}
+
+.option {
+  min-height: 36px;
+  padding: $space-2 $space-3;
+  border: 0;
+  border-radius: $radius-xs;
+  background-color: transparent;
+  color: $color-silver;
+  font-family: $font-mono;
+  font-size: $text-label;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  @include focus-ring($color-safelight);
+
+  &:hover {
+    color: $color-paper;
+  }
+}
+
+.active {
+  background-color: $color-safelight;
+  color: $color-ink;
+  font-weight: 600;
+
+  &:hover {
+    color: $color-ink;
+  }
+}

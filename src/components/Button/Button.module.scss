@@ -1,0 +1,58 @@
+// Button styles for Safelight primary, dark secondary, and paper-surface actions.
+// Edit padding, borders, and focus states here using tokens from _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 44px;
+  padding: $space-3 $space-5;
+  font-family: $font-mono;
+  font-size: $text-label;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: $border-width solid transparent;
+  border-radius: $radius-xs;
+  cursor: pointer;
+  white-space: nowrap;
+  @include focus-ring($color-safelight);
+}
+
+.primary {
+  background-color: $color-safelight;
+  border-color: $color-safelight;
+  color: $color-ink;
+  font-weight: 600;
+
+  &:hover {
+    background-color: $color-safelight-hover;
+    border-color: $color-safelight-hover;
+  }
+}
+
+.secondary {
+  background-color: $color-surface;
+  border-color: $color-border-dark-strong;
+  color: $color-paper;
+
+  &:hover {
+    border-color: $color-amber;
+    color: $color-amber;
+  }
+}
+
+.ghost {
+  background-color: transparent;
+  border-color: $color-border-dark-strong;
+  color: $color-silver;
+
+  &:hover {
+    border-color: $color-paper;
+    color: $color-paper;
+  }
+}

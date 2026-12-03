@@ -1,0 +1,91 @@
+// Styling for Negative-mode system flow diagram and tech stack chips.
+// Edit card spacing, connector color, and stack grid here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.sectionLabel {
+  @include mono-label($color-amber);
+}
+
+.flowList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.nodeItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.nodeCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $space-3;
+  align-items: start;
+  padding: $space-4;
+  background-color: $color-ink;
+  border: $border-width solid $color-border-dark-strong;
+}
+
+.step {
+  @include mono-label($color-safelight);
+  padding-top: 2px;
+}
+
+.nodeContent {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.nodeTitle {
+  font-family: $font-heading;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $color-paper;
+  margin: 0;
+}
+
+.nodeDetail {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: $color-silver;
+}
+
+.connector {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: $space-4;
+  color: $color-amber;
+}
+
+.stackBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding-top: $space-4;
+  border-top: $border-width solid $color-border-dark;
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.stackTag {
+  padding: $space-1 $space-3;
+  border: $border-width solid $color-border-dark-strong;
+  background-color: $color-ink;
+  color: $color-paper;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.04em;
+}
