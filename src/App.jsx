@@ -1,20 +1,46 @@
-// Top-level section order for "The Darkroom" portfolio (Phase 1A: Hero + Clothingg only).
-// Edit section composition order here; Phase 1B adds remaining sections and Menu.
+// Top-level section order and smooth-scroll / GSAP reveal wiring for "The Darkroom".
+// Edit section sequence here; all text and project data live in src/content/*.js.
+import { useRef } from 'react';
 import { profile } from './content/profile';
 import { featuredProjects } from './content/projects';
+import useReducedMotion from './animations/hooks/useReducedMotion';
+import useSmoothScroll from './animations/hooks/useSmoothScroll';
+import { useHeroDevelop, useSectionReveals } from './animations/hooks/useReveal';
+import Menu from './components/Menu/Menu';
 import Hero from './sections/Hero/Hero';
+import About from './sections/About/About';
 import FeaturedWork from './sections/FeaturedWork/FeaturedWork';
+import Archive from './sections/Archive/Archive';
+import Proof from './sections/Proof/Proof';
+import Education from './sections/Education/Education';
+import Lens from './sections/Lens/Lens';
+import Contact from './sections/Contact/Contact';
 
 export default function App() {
+  const appRef = useRef(null);
+  const heroRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollTo } = useSmoothScroll(reducedMotion);
+
+  useHeroDevelop(heroRef, reducedMotion);
+  useSectionReveals(appRef, reducedMotion);
+
   return (
-    <>
+    <div ref={appRef}>
       <a href="#main-content" className="skip-link">
         {profile.ui.skipToContent}
       </a>
+      <Menu onNavigate={scrollTo} />
       <main id="main-content">
-        <Hero />
-        <FeaturedWork projects={[featuredProjects[0]]} />
+        <Hero sectionRef={heroRef} onNavigate={scrollTo} />
+        <About />
+        <FeaturedWork projects={featuredProjects} />
+        <Archive />
+        <Proof />
+        <Education />
+        <Lens />
       </main>
-    </>
+      <Contact />
+    </div>
   );
 }

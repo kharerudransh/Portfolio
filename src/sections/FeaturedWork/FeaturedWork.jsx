@@ -7,10 +7,9 @@ import Frame from '../../components/Frame/Frame';
 import Button from '../../components/Button/Button';
 import ProjectSwitch from '../../components/ProjectSwitch/ProjectSwitch';
 import FlowDiagram from '../../components/FlowDiagram/FlowDiagram';
-import DevTodo from '../../components/DevTodo/DevTodo';
 import styles from './FeaturedWork.module.scss';
 
-export default function FeaturedWork({ projects = featuredProjects }) {
+export default function FeaturedWork({ projects = featuredProjects, sectionRef }) {
   const { featuredWork } = profile.ui;
   const [modes, setModes] = useState(() =>
     Object.fromEntries(projects.map((p) => [p.id, 'print']))
@@ -23,13 +22,14 @@ export default function FeaturedWork({ projects = featuredProjects }) {
   return (
     <section
       id="work"
+      ref={sectionRef}
       className={`${styles.section} surface-dark`}
       aria-labelledby="featured-work-heading"
     >
       <div className={`container ${styles.inner}`}>
         <header className={styles.header}>
           <span className="t-label">{featuredWork.frame}</span>
-          <h2 id="featured-work-heading" className="t-section-title">
+          <h2 id="featured-work-heading" className="t-section-title" data-reveal-title>
             {featuredWork.heading}
           </h2>
         </header>
@@ -39,7 +39,11 @@ export default function FeaturedWork({ projects = featuredProjects }) {
             const mode = modes[project.id] || 'print';
 
             return (
-              <article key={project.id} aria-labelledby={`project-${project.id}`}>
+              <article
+                key={project.id}
+                aria-labelledby={`project-${project.id}`}
+                data-reveal-card
+              >
                 <Frame frameNumber={project.frame} tag={project.subtitle} tone="dark">
                   <div className={styles.cardTop}>
                     <div className={styles.titleBlock}>
@@ -76,7 +80,6 @@ export default function FeaturedWork({ projects = featuredProjects }) {
                             <span className={styles.plateLabel}>
                               {featuredWork.screenshotEmptyTitle}
                             </span>
-                            <DevTodo text={project.screenshotTodo} />
                           </div>
                         )}
                       </div>
@@ -115,7 +118,6 @@ export default function FeaturedWork({ projects = featuredProjects }) {
                       <Button href={project.codeUrl} variant="secondary" external>
                         {featuredWork.codeLabel}
                       </Button>
-                      {!project.codeUrl && <DevTodo text={project.codeTodo} />}
                     </div>
                   </div>
                 </Frame>

@@ -1,0 +1,55 @@
+// Proof section styles: 3-column contact-sheet frames for LeetCode and certificates.
+// Edit grid columns and card spacing here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: $space-9;
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  height: 100%;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.issuer {
+  color: $color-silver;
+  font-size: 0.9375rem;
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: $space-2;
+}

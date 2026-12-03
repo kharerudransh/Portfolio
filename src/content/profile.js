@@ -11,14 +11,8 @@ export const profile = {
   githubUrl: 'https://github.com/kharerudransh',
   leetcodeUrl: 'https://leetcode.com/u/rudranshkhare/',
   linkedinUrl: 'https://www.linkedin.com/in/rudransh-khare-55558233a/',
-  linkedinTodo: import.meta.env.DEV
-    ? '[TODO: confirm LinkedIn URL; prompt lists /in/rudransh-khare-55558233a/, resume shows linkedin.com/in/rudransh-khare]'
-    : null,
   // Keep null until public/resume.pdf is added; Resume CTA stays hidden while null.
   resumeUrl: null,
-  resumeTodo: import.meta.env.DEV
-    ? '[TODO: add public/resume.pdf and set resumeUrl to "/resume.pdf"]'
-    : null,
   about: [
     "I'm a final-year B.Tech CSE student at JSS Academy of Technical Education, Noida (2023–2027).",
     'I build full-stack applications with the MERN stack and TypeScript, and add LLM features using LangChain, LangGraph and Gemini.',
@@ -30,25 +24,31 @@ export const profile = {
     organization: 'Photography Society, JSSATE',
     summary: 'Lead creative projects and manage society members and events.',
     galleryPhotos: [],
-    galleryTodo: import.meta.env.DEV
-      ? '[TODO: supply Photography Society gallery images to reveal the photo strip]'
-      : null,
   },
   navLinks: [
     { number: '01', label: 'Work', href: '#work' },
     { number: '02', label: 'About', href: '#about' },
-    { number: '03', label: 'Stack', href: '#stack' },
+    { number: '03', label: 'Education', href: '#education' },
     { number: '04', label: 'Contact', href: '#contact' },
   ],
   ui: {
     skipToContent: 'Skip to main content',
     brandTag: 'THE DARKROOM',
-    menuOpenLabel: 'Menu',
+    menu: {
+      openLabel: 'Menu',
+      closeLabel: 'Close',
+      frame: 'INDEX // NAVIGATE',
+      dialogLabel: 'Site navigation',
+    },
     hero: {
       frame: '00A // EXPOSE',
       ctaWork: 'See the work',
       ctaEmail: 'Email',
       ctaResume: 'Resume',
+    },
+    about: {
+      frame: '01 // EXPOSE',
+      heading: 'About',
     },
     featuredWork: {
       frame: '02 // DEVELOP',
@@ -61,6 +61,37 @@ export const profile = {
       stackLabel: 'Stack',
       flowLabel: 'System Flow',
       screenshotEmptyTitle: 'Contact-sheet frame',
+    },
+    archive: {
+      frame: '03 // DEVELOP ARCHIVE',
+      heading: 'More Work',
+      codeLabel: 'Code',
+      demoLabel: 'Live Demo',
+    },
+    proof: {
+      frame: '04 // FIX',
+      heading: 'Problem Solving & Certifications',
+      certLabel: 'Verify certificate',
+    },
+    education: {
+      frame: '05 // FIX',
+      heading: 'Education',
+    },
+    lens: {
+      frame: '06 // BEHIND THE LENS',
+      heading: 'Behind the Lens',
+    },
+    contact: {
+      frame: '07 // PRINT',
+      heading: 'Contact',
+      prompt: 'Open to SDE internship and entry-level roles.',
+      links: {
+        emailLabel: 'Email',
+        githubLabel: 'GitHub',
+        linkedinLabel: 'LinkedIn',
+        leetcodeLabel: 'LeetCode',
+      },
+      footerNote: 'Rudransh Khare — The Darkroom',
     },
   },
 };

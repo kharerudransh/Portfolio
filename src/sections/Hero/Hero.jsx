@@ -2,19 +2,28 @@
 // Edit Hero layout here; copy and links live in src/content/profile.js.
 import { profile } from '../../content/profile';
 import Button from '../../components/Button/Button';
-import DevTodo from '../../components/DevTodo/DevTodo';
 import styles from './Hero.module.scss';
 
-export default function Hero() {
+export default function Hero({ sectionRef, onNavigate }) {
   const { hero } = profile.ui;
 
+  const handleWorkClick = (event) => {
+    if (!onNavigate) return;
+    event.preventDefault();
+    onNavigate('#work');
+  };
+
   return (
-    <section className={`${styles.hero} surface-dark`} aria-labelledby="hero-headline">
+    <section
+      id="top"
+      ref={sectionRef}
+      className={`${styles.hero} surface-dark`}
+      aria-labelledby="hero-headline"
+    >
       <div className={styles.safelightWash} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <div className={styles.topMeta}>
           <span className="t-label">{hero.frame}</span>
-          <span className={styles.brandTag}>{profile.ui.brandTag}</span>
         </div>
 
         <div className={styles.identity}>
@@ -22,14 +31,14 @@ export default function Hero() {
           <p className={styles.role}>{profile.role}</p>
         </div>
 
-        <h1 id="hero-headline" className={`${styles.headline} t-hero`}>
+        <h1 id="hero-headline" className={`${styles.headline} t-hero`} data-hero-headline>
           {profile.headline}
         </h1>
 
         <p className={`${styles.subline} t-body`}>{profile.subline}</p>
 
         <div className={styles.actions}>
-          <Button href="#work" variant="primary">
+          <Button href="#work" variant="primary" onClick={handleWorkClick}>
             {hero.ctaWork}
           </Button>
           <Button href={`mailto:${profile.email}`} variant="secondary">
@@ -41,8 +50,6 @@ export default function Hero() {
             </Button>
           )}
         </div>
-
-        <DevTodo text={profile.resumeTodo} />
       </div>
     </section>
   );

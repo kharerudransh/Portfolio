@@ -1,0 +1,120 @@
+// Archive section styles: two-column contact-sheet frames with viewfinder corner hover transitions.
+// Edit grid breakpoints and card spacing here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: $space-9;
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+}
+
+.frame {
+  width: 100%;
+  transition: border-color 0.25s ease;
+
+  &::before,
+  &::after {
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  &:hover {
+    border-color: $color-border-dark-strong;
+  }
+
+  &:hover::before {
+    transform: translate(3px, 3px);
+  }
+
+  &:hover::after {
+    transform: translate(-3px, -3px);
+  }
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.subtitle {
+  color: $color-silver;
+  font-size: 0.9375rem;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.highlightItem {
+  position: relative;
+  padding-left: $space-4;
+  color: $color-silver;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background-color: $color-safelight;
+  }
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.stackTag {
+  padding: $space-1 $space-2;
+  border: $border-width solid $color-border-dark-strong;
+  background-color: $color-ink;
+  color: $color-paper;
+  font-family: $font-mono;
+  font-size: $text-xs;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding-top: $space-2;
+}

@@ -12,7 +12,6 @@ export const featuredProjects = [
     codeUrl: 'https://github.com/kharerudransh/CLOTHINGG',
     demoUrl: 'https://clothingg-dun.vercel.app',
     screenshot: null,
-    screenshotTodo: import.meta.env.DEV ? '[TODO: add Clothingg screenshot]' : null,
     highlights: [
       'Separate Buyer and Seller dashboards, protected routes, role-based redirects (React Router v7, Redux Toolkit)',
       'JWT in HttpOnly cookies, bcrypt, Google OAuth 2.0 (Passport.js), Nodemailer email verification and password reset, Express Validator',
@@ -62,10 +61,8 @@ export const featuredProjects = [
     summary:
       'Multi-LLM evaluation workflow where two models answer independently and a third judge model scores responses on criteria-based reasoning.',
     codeUrl: null,
-    codeTodo: import.meta.env.DEV ? '[TODO: exact repo URL for AIVerdict]' : null,
     demoUrl: 'https://ai-verdict-five.vercel.app/',
     screenshot: null,
-    screenshotTodo: import.meta.env.DEV ? '[TODO: add AIVerdict screenshot]' : null,
     highlights: [
       'Two LLMs (Groq, Cohere) answer each prompt independently; a third judge model scores them with criteria-based reasoning (constraint adherence, accuracy)',
       'Pipeline orchestrated with LangGraph, migrated from linear LangChain chains',
@@ -98,10 +95,8 @@ export const featuredProjects = [
     summary:
       'In-memory resume PDF analyzer and job-targeted A4 PDF rewriter powered by Gemini structured output and Zod validation.',
     codeUrl: null,
-    codeTodo: import.meta.env.DEV ? '[TODO: exact repo URL for SkillGapStudio]' : null,
     demoUrl: 'https://skill-gap-studio.vercel.app',
     screenshot: null,
-    screenshotTodo: import.meta.env.DEV ? '[TODO: add SkillGapStudio screenshot]' : null,
     highlights: [
       'Compares a resume PDF with a job description using Gemini structured output validated by Zod: fit score, severity-ranked skill gaps, interview questions, 7-day prep plan',
       'PDFs parsed in memory (Multer, pdf-parse), nothing written to disk',
@@ -126,22 +121,47 @@ export const featuredProjects = [
       },
     ],
   },
-];
-
-export const archiveProjects = [
   {
     id: 'perplexity-fullstack',
     frame: '04A',
     title: 'Perplexity-FullStack',
     subtitle: 'AI Chat Agent Platform',
+    summary:
+      'Tool-calling AI chat agent powered by LangChain and Google Gemini with real-time WebSocket communication and Redis session security.',
     codeUrl: 'https://github.com/kharerudransh/Perplexity-FullStack',
     demoUrl: 'https://perplexity-full-stack-ecru.vercel.app/',
+    screenshot: null,
     highlights: [
       'LangChain + Google Gemini agent that selects among 4 tools: email dispatch, live weather, web search, train/flight tracking',
       'JWT with Redis token blacklisting; WebSocket real-time communication; Three.js visuals; MongoDB Atlas',
     ],
     stack: ['React', 'Node.js', 'Express', 'MongoDB Atlas', 'LangChain', 'Gemini', 'Redis'],
+    flow: [
+      {
+        step: '01',
+        title: 'Client & Real-Time Layer',
+        detail: 'React UI with Three.js visuals connected over WebSocket to Node.js / Express',
+      },
+      {
+        step: '02',
+        title: 'Session Security',
+        detail: 'JWT authentication guarded with Redis token blacklisting',
+      },
+      {
+        step: '03',
+        title: 'Autonomous Tool Selection',
+        detail: 'LangChain + Google Gemini select among email, weather, web search & train/flight tools',
+      },
+      {
+        step: '04',
+        title: 'Atlas Persistence',
+        detail: 'Conversations and session records persisted in MongoDB Atlas',
+      },
+    ],
   },
+];
+
+export const archiveProjects = [
   {
     id: 'moodify',
     frame: '05A',

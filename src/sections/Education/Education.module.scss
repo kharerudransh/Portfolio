@@ -1,0 +1,101 @@
+// Education section styles on Paper (#F2EDE4) with vertical contact-sheet timeline track.
+// Edit track offset, Deep red markers, and responsive spacing here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: $space-9;
+  border-bottom: $border-width solid $color-border-light;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.timeline {
+  position: relative;
+  padding-left: $space-6;
+
+  @include up($bp-md) {
+    padding-left: $space-7;
+  }
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background-color: $color-border-light;
+}
+
+.line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: $color-deep-red;
+  transform-origin: top center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  left: calc(-#{$space-6} + 3px);
+  top: $space-5;
+  width: 10px;
+  height: 10px;
+  background-color: $color-deep-red;
+
+  @include up($bp-md) {
+    left: calc(-#{$space-7} + 3px);
+  }
+}
+
+.frame {
+  width: 100%;
+}
+
+.entryBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  @include up($bp-md) {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.entryMain {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.degree {
+  color: $color-ink;
+}
+
+.institution {
+  color: $color-ink-secondary;
+  font-size: 0.96875rem;
+}

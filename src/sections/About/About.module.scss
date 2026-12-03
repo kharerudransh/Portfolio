@@ -1,0 +1,38 @@
+// About section styles on Paper (#F2EDE4) surface with Deep red label and Ink typography.
+// Edit vertical spacing and reading measure here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  padding-block: $space-9;
+  border-bottom: $border-width solid $color-border-light;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include up($bp-lg) {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+    gap: $space-8;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  max-width: 60ch;
+}
+
+.paragraph {
+  color: $color-ink;
+}

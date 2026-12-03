@@ -1,0 +1,123 @@
+// Styles for fixed header bar and full-screen numbered contact-sheet Menu overlay.
+// Edit bar height, overlay spacing, and hover/focus states here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-header;
+  background-color: rgba($color-ink, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.wordmark {
+  @include mono-label($color-silver);
+  text-decoration: none;
+  padding: $space-2 0;
+  @include focus-ring($color-safelight);
+
+  &:hover {
+    color: $color-paper;
+  }
+}
+
+.trigger,
+.closeBtn {
+  min-height: 40px;
+  padding: $space-2 $space-4;
+  background-color: $color-surface;
+  border: $border-width solid $color-border-dark-strong;
+  border-radius: $radius-xs;
+  color: $color-paper;
+  font-family: $font-mono;
+  font-size: $text-label;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  @include focus-ring($color-safelight);
+
+  &:hover {
+    border-color: $color-safelight;
+    color: $color-safelight;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-menu;
+  display: flex;
+  flex-direction: column;
+  padding-block: $space-5 $space-8;
+  overflow-y: auto;
+}
+
+.overlayInner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.overlayTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: $space-4;
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+}
+
+.navItem {
+  border-bottom: $border-width solid $color-border-dark;
+}
+
+.navLink {
+  display: flex;
+  align-items: baseline;
+  gap: $space-4;
+  padding-block: $space-5;
+  text-decoration: none;
+  @include focus-ring($color-safelight);
+
+  @include up($bp-md) {
+    gap: $space-6;
+    padding-block: $space-6;
+  }
+
+  &:hover .navLabel {
+    color: $color-safelight;
+  }
+}
+
+.navNumber {
+  @include mono-label($color-amber);
+  min-width: 2.25rem;
+}
+
+.navLabel {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.05;
+  color: $color-paper;
+  transition: color 0.2s ease;
+
+  @include up($bp-md) {
+    font-size: 3.5rem;
+  }
+}
