@@ -1,5 +1,5 @@
-// Styles for fixed header bar and full-screen numbered contact-sheet Menu overlay.
-// Edit bar height, overlay spacing, and hover/focus states here via _tokens.scss.
+// Styles for adaptive difference-blended top bar ("RK." + desktop nav / mobile Menu) and full-screen drawer.
+// Edit bar spacing, breakpoints, and focus rings here via _tokens.scss.
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 
@@ -9,30 +9,109 @@
   left: 0;
   right: 0;
   z-index: $z-header;
-  background-color: rgba($color-ink, 0.88);
-  backdrop-filter: blur(8px);
-  border-bottom: $border-width solid $color-border-dark;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: $color-blend-white;
 }
 
 .barInner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 56px;
-}
+  padding: $space-5 $space-5 0;
 
-.wordmark {
-  @include mono-label($color-silver);
-  text-decoration: none;
-  padding: $space-2 0;
-  @include focus-ring($color-safelight);
-
-  &:hover {
-    color: $color-paper;
+  @include up($bp-md) {
+    padding: $space-6 $space-7 0;
   }
 }
 
-.trigger,
+.logo {
+  pointer-events: auto;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 2.125rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  padding: $space-2;
+  margin-left: -$space-2;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  @include focus-ring($color-safelight);
+
+  @include up($bp-md) {
+    font-size: 2.75rem;
+  }
+}
+
+.desktopNav {
+  display: none;
+  pointer-events: auto;
+
+  @include up($bp-md) {
+    display: block;
+  }
+}
+
+.desktopList {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+}
+
+.desktopItem {
+  display: flex;
+  align-items: center;
+}
+
+.desktopLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 44px;
+  padding-inline: $space-1;
+  font-family: $font-mono;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  @include focus-ring($color-safelight);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+.activeDot {
+  width: 7px;
+  height: 7px;
+  background-color: currentColor;
+}
+
+.trigger {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: $space-2 $space-4;
+  background-color: transparent;
+  border: $border-width solid currentColor;
+  border-radius: $radius-xs;
+  color: inherit;
+  font-family: $font-mono;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  @include focus-ring($color-safelight);
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
 .closeBtn {
   min-height: 44px;
   padding: $space-2 $space-4;

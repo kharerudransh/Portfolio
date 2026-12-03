@@ -90,6 +90,12 @@ ol {
   }
 }
 
+main > section:not(#top),
+footer {
+  position: relative;
+  z-index: 5;
+}
+
 .surface-dark {
   background-color: $color-ink;
   color: $color-paper;

@@ -11,7 +11,7 @@ export default function IntroCurtain({ reducedMotion, onComplete }) {
   const firstRef = useRef(null);
   const secondRef = useRef(null);
   const thirdRef = useRef(null);
-  const { firstWord, secondWord, thirdWord } = profile.ui.intro;
+  const { firstWord, secondWord, thirdWord } = profile.ui.intro || {};
 
   useEffect(() => {
     if (reducedMotion) return undefined;

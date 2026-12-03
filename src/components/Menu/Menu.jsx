@@ -1,5 +1,5 @@
-// Full-screen numbered navigation menu (01 Work .. 04 Contact) with Motion stagger, focus trap, and Escape support.
-// Edit menu layout and focus handling here; animation curves live in animations/motionVariants.js.
+// Global navigation bar ("RK." + desktop inline links, becoming a Menu drawer on mobile) using difference blending.
+// Edit link behavior and accessible focus trap here; link labels live in src/content/profile.js.
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../../content/profile';
@@ -55,9 +55,8 @@ export default function Menu({ onNavigate }) {
     };
   }, [isOpen]);
 
-  const handleLinkClick = (event, href) => {
+  const handleLinkClick = (event, href, fromOverlay = false) => {
     event.preventDefault();
-    const wasOpen = isOpen;
     setIsOpen(false);
     if (onNavigate) {
       onNavigate(href);
@@ -65,7 +64,7 @@ export default function Menu({ onNavigate }) {
       const target = document.querySelector(href);
       target?.scrollIntoView();
     }
-    if (wasOpen) {
+    if (fromOverlay) {
       triggerRef.current?.focus();
     }
   };
@@ -73,14 +72,32 @@ export default function Menu({ onNavigate }) {
   return (
     <>
       <header className={styles.bar}>
-        <div className={`container ${styles.barInner}`}>
+        <div className={styles.barInner}>
           <a
             href="#top"
-            className={styles.wordmark}
+            className={styles.logo}
             onClick={(e) => handleLinkClick(e, '#top')}
           >
-            {profile.ui.brandTag}
+            {menu.logo}
           </a>
+
+          <nav className={styles.desktopNav} aria-label={menu.dialogLabel}>
+            <ul className={styles.desktopList}>
+              {profile.navLinks.map((item, index) => (
+                <li key={item.label} className={styles.desktopItem}>
+                  <a
+                    href={item.href}
+                    className={styles.desktopLink}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                  >
+                    {index === 0 && <span className={styles.activeDot} aria-hidden="true" />}
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <button
             ref={triggerRef}
             type="button"
@@ -134,14 +151,14 @@ export default function Menu({ onNavigate }) {
                 >
                   {profile.navLinks.map((item) => (
                     <motion.li
-                      key={item.href}
+                      key={item.label}
                       className={styles.navItem}
                       variants={menuItemVariants}
                     >
                       <a
                         href={item.href}
                         className={styles.navLink}
-                        onClick={(e) => handleLinkClick(e, item.href)}
+                        onClick={(e) => handleLinkClick(e, item.href, true)}
                       >
                         <span className={styles.navNumber}>{item.number}</span>
                         <span className={styles.navLabel}>{item.label}</span>

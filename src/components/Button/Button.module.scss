@@ -56,3 +56,14 @@
     color: $color-paper;
   }
 }
+
+.paperSecondary {
+  background-color: transparent;
+  border-color: $color-border-light-strong;
+  color: $color-ink;
+
+  &:hover {
+    border-color: $color-ink;
+    background-color: $color-paper-surface;
+  }
+}

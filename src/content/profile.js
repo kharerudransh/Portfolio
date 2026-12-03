@@ -6,7 +6,7 @@ export const profile = {
   role: 'Software Developer | MERN Stack | Generative AI',
   headline: 'I build it end to end.',
   subline:
-    'Full-stack developer (MERN, TypeScript) building LLM-powered products. Open to SDE internship / entry-level roles.',
+    'Rudransh Khare. Full-stack developer (MERN, TypeScript) building LLM-powered products. Open to SDE internship / entry-level roles.',
   email: 'rudranshkhare1505@gmail.com',
   githubUrl: 'https://github.com/kharerudransh',
   leetcodeUrl: 'https://leetcode.com/u/rudranshkhare/',
@@ -22,37 +22,37 @@ export const profile = {
   navLinks: [
     { number: '01', label: 'Work', href: '#work' },
     { number: '02', label: 'About', href: '#about' },
-    { number: '03', label: 'Education', href: '#education' },
+    { number: '03', label: 'Stack', href: '#work' },
     { number: '04', label: 'Contact', href: '#contact' },
   ],
   ui: {
     skipToContent: 'Skip to main content',
-
     intro: {
       firstWord: 'Hi',
       secondWord: 'नमस्ते',
       thirdWord: 'Welcome',
     },
     menu: {
+      logo: 'RK.',
       openLabel: 'Menu',
       closeLabel: 'Close',
-      frame: 'INDEX // NAVIGATE',
+      frame: 'NAVIGATE',
       dialogLabel: 'Site navigation',
     },
     hero: {
+      logo: 'RK.',
+      displayWord: 'DEVELOPER',
+      silhouetteAlt: 'Rudransh Khare silhouette',
       ctaWork: 'See the work',
       ctaEmail: 'Email',
-      ctaResume: 'Resume',
-      reelLabel: 'DEVELOPING REEL',
-      reelAction: 'Inspect frame',
-      scrollCue: 'Scroll to develop',
+      frameLabel: '01A / HERO',
     },
     about: {
       heading: 'About',
     },
     featuredWork: {
-      frame: 'DEVELOP',
-      heading: 'Selected Work',
+      heading: 'SELECTED WORK',
+      headingLines: ['SELECTED', 'WORK'],
       printLabel: 'Print',
       negativeLabel: 'Negative',
       codeLabel: 'Code',

@@ -1,4 +1,4 @@
-// Top-level section order, entry name curtain, smooth-scroll, and GSAP reveal wiring for "The Darkroom".
+// Top-level section order, entry flip intro, smooth-scroll, and GSAP reveal wiring.
 // Edit section sequence here; all text and project data live in src/content/*.js.
 import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
@@ -46,9 +46,9 @@ export default function App() {
         </a>
         <Menu onNavigate={scrollTo} />
         <main id="main-content">
-          <Hero sectionRef={heroRef} introDone={introDone} onNavigate={scrollTo} />
-          <About />
+          <Hero sectionRef={heroRef} onNavigate={scrollTo} />
           <FeaturedWork projects={featuredProjects} />
+          <About />
           <Archive />
           <Education />
         </main>

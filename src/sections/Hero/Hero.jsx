@@ -1,23 +1,15 @@
-// Hero section (Expose): identity, headline, CTAs, and interactive Exposure Reel above the 3D WebGL aperture scene.
-// Edit Hero layout here; copy lives in src/content/profile.js and project reel items come from src/content/projects.js.
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+// Hero section (Paper photographic print) + fixed darkroom perimeter frame, tick marks, and scroll progress bar.
+// Edit Hero composition here; copy lives in src/content/profile.js and silhouette in src/assets/images/silhouette.webp.
+import { useEffect, useRef } from 'react';
 import { profile } from '../../content/profile';
-import { featuredProjects } from '../../content/projects';
-import { switchPanelVariants } from '../../animations/motionVariants';
-import useReducedMotion from '../../animations/hooks/useReducedMotion';
+import silhouetteImg from '../../assets/images/silhouette.webp';
 import Button from '../../components/Button/Button';
-import Frame from '../../components/Frame/Frame';
 import styles from './Hero.module.scss';
 
-const HeroScene = lazy(() => import('../../three/HeroScene'));
-
-export default function Hero({ sectionRef, introDone = true, onNavigate }) {
+export default function Hero({ sectionRef, onNavigate }) {
   const localRef = useRef(null);
-  const reducedMotion = useReducedMotion();
+  const progressRef = useRef(null);
   const { hero } = profile.ui;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const setRefs = (el) => {
     localRef.current = el;
@@ -26,157 +18,94 @@ export default function Hero({ sectionRef, introDone = true, onNavigate }) {
   };
 
   useEffect(() => {
-    if (reducedMotion || !introDone || isPaused) return undefined;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % featuredProjects.length);
-    }, 4000);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, introDone, isPaused]);
+    const updateProgress = () => {
+      if (!progressRef.current) return;
+      const doc = document.documentElement;
+      const scrollable = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const ratio = Math.min(1, Math.max(0.06, window.scrollY / scrollable));
+      progressRef.current.style.transform = `scaleX(${ratio})`;
+    };
 
-  const handleWorkClick = (event, target = '#work') => {
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
+  const handleWorkClick = (event) => {
     if (!onNavigate) return;
     event.preventDefault();
-    onNavigate(target);
+    onNavigate('#work');
   };
 
-  const activeProject = featuredProjects[activeIndex];
-  const fallbackWash = <div className={styles.safelightWash} aria-hidden="true" />;
-
   return (
-    <section
-      id="top"
-      ref={setRefs}
-      className={`${styles.hero} surface-dark`}
-      aria-labelledby="hero-headline"
-    >
-      {reducedMotion ? (
-        fallbackWash
-      ) : (
-        <Suspense fallback={fallbackWash}>
-          <HeroScene
-            containerRef={localRef}
-            reducedMotion={reducedMotion}
-            fallback={fallbackWash}
-          />
-        </Suspense>
-      )}
-
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.topMeta}>
-          <span className={styles.statusPill}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            <span>{hero.statusText}</span>
-          </span>
+    <>
+      <div className={styles.fixedChrome} aria-hidden="true">
+        <div className={styles.chromeFrame}>
+          <span className={styles.tickTopLeft} />
+          <span className={styles.tickTopCenter} />
+          <span className={styles.tickTopRight} />
+          <span className={styles.tickLeft} />
+          <span className={styles.tickRight} />
+          <span className={styles.cornerBL} />
+          <span className={styles.cornerBR} />
         </div>
 
-        <div className={styles.grid}>
-          <div className={styles.copyCol}>
-            <div className={styles.identity}>
-              <p className={styles.name}>{profile.name}</p>
-              <p className={styles.role}>{profile.role}</p>
+        <div className={styles.bottomHud}>
+          <span className={styles.hudLabel}>{hero.frameLabel}</span>
+          <div className={styles.progressTrack}>
+            <span ref={progressRef} className={styles.progressFill} />
+          </div>
+        </div>
+      </div>
+
+      <section
+        id="top"
+        ref={setRefs}
+        className={`${styles.hero} surface-paper`}
+        aria-labelledby="hero-display"
+      >
+        <div className={styles.grainOverlay} aria-hidden="true" />
+
+        <div className={styles.contentWrap}>
+          <div className={styles.upperRow}>
+            <div className={styles.leftBlock}>
+              <p className={styles.leadStatement} data-hero-contrast>
+                {profile.headline}
+              </p>
+              <p className={styles.subline} data-hero-contrast>
+                {profile.subline}
+              </p>
             </div>
 
-            <h1 id="hero-headline" className={`${styles.headline} t-hero`} data-hero-headline>
-              {profile.headline}
-            </h1>
-
-            <p className={`${styles.subline} t-body`}>{profile.subline}</p>
-
-            <div className={styles.actions}>
-              <Button href="#work" variant="primary" onClick={(e) => handleWorkClick(e, '#work')}>
+            <div className={styles.actions} data-hero-contrast>
+              <Button href="#work" variant="primary" onClick={handleWorkClick}>
                 {hero.ctaWork}
               </Button>
-              <Button href={`mailto:${profile.email}`} variant="secondary">
+              <Button href={`mailto:${profile.email}`} variant="paperSecondary">
                 {hero.ctaEmail}
               </Button>
-              {profile.resumeUrl && (
-                <Button href={profile.resumeUrl} variant="ghost" external>
-                  {hero.ctaResume}
-                </Button>
-              )}
             </div>
-          </div>
-
-          <div
-            className={styles.reelCol}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
-          >
-            <Frame
-              frameNumber={hero.reelLabel}
-              tag={activeProject.frame}
-              tone="dark"
-              tilt
-              className={styles.reelFrame}
-            >
-              <div className={styles.reticle} aria-hidden="true">
-                <span className={styles.reticleRing} />
-                <span className={styles.reticleCross} />
-              </div>
-
-              <div className={styles.reelStage}>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={activeProject.id}
-                    className={styles.reelBody}
-                    variants={switchPanelVariants}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                  >
-                    <p className={styles.reelTitle}>{activeProject.title}</p>
-                    <p className={styles.reelSubtitle}>{activeProject.subtitle}</p>
-                    <ul className={styles.reelStack}>
-                      {activeProject.stack.slice(0, 4).map((tech) => (
-                        <li key={tech} className={styles.reelTag}>
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={`#project-${activeProject.id}`}
-                      className={styles.reelLink}
-                      onClick={(e) => handleWorkClick(e, `#project-${activeProject.id}`)}
-                    >
-                      {hero.reelAction}
-                    </a>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              <div className={styles.reelTabs} role="group" aria-label="Featured projects preview">
-                {featuredProjects.map((project, idx) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    className={`${styles.reelTab} ${idx === activeIndex ? styles.reelTabActive : ''}`}
-                    aria-pressed={idx === activeIndex}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    {project.frame}
-                  </button>
-                ))}
-              </div>
-            </Frame>
           </div>
         </div>
 
-        <a
-          href="#work"
-          className={styles.scrollCue}
-          onClick={(e) => handleWorkClick(e, '#work')}
-        >
-          <motion.span
-            className={styles.scrollLine}
-            animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            aria-hidden="true"
-          />
-          <span>{hero.scrollCue}</span>
-        </a>
-      </div>
-    </section>
+        <div className={styles.visualStage}>
+          <div className={styles.silhouetteWrap} data-hero-silhouette>
+            <img
+              src={silhouetteImg}
+              alt={hero.silhouetteAlt}
+              className={styles.silhouette}
+            />
+          </div>
+
+          <h1 id="hero-display" className={styles.displayWord} data-hero-contrast>
+            {hero.displayWord}
+          </h1>
+        </div>
+      </section>
+    </>
   );
 }

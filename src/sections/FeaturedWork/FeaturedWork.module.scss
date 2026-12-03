@@ -4,20 +4,45 @@
 @use '../../styles/mixins' as *;
 
 .section {
-  padding-block: $space-9;
+  position: relative;
+  z-index: 5;
+  padding-block: $space-7 $space-9;
   border-bottom: $border-width solid $color-border-dark;
+  box-shadow: 0 -24px 64px rgba($color-ink, 0.55);
+
+  @include up($bp-md) {
+    padding-block: $space-8 $space-9;
+  }
 }
 
 .inner {
   display: flex;
   flex-direction: column;
-  gap: $space-7;
+  gap: $space-5;
+
+  @include up($bp-md) {
+    gap: $space-6;
+  }
 }
 
 .header {
   display: flex;
   flex-direction: column;
   gap: $space-2;
+}
+
+.heading {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 7.2vw, 5.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: $color-paper;
+  margin: 0;
+}
+
+.headingLine {
+  display: block;
 }
 
 .list {

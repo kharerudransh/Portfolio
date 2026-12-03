@@ -7,22 +7,28 @@ export function useHeroDevelop(heroRef, reducedMotion, ready = true) {
   useGSAP(
     () => {
       if (reducedMotion || !ready || !heroRef.current) return;
-      const headline = heroRef.current.querySelector('[data-hero-headline]');
-      if (!headline) return;
 
-      const split = SplitText.create(headline, {
-        type: 'chars, words',
-        mask: 'chars',
-      });
+      const silhouette = heroRef.current.querySelector('[data-hero-silhouette]');
+      if (silhouette) {
+        gsap.from(silhouette, {
+          y: 36,
+          opacity: 0,
+          duration: animConfig.duration.heroDevelop,
+          ease: animConfig.ease,
+          clearProps: 'transform,opacity',
+        });
+      }
 
-      gsap.from(split.chars, {
-        yPercent: 40,
-        opacity: 0.12,
-        duration: animConfig.duration.heroDevelop,
-        ease: animConfig.ease,
-        stagger: animConfig.stagger.heroChars,
-        clearProps: 'transform,opacity',
-      });
+      const contrastEls = heroRef.current.querySelectorAll('[data-hero-contrast]');
+      if (contrastEls.length) {
+        gsap.from(contrastEls, {
+          opacity: 0.12,
+          duration: animConfig.duration.heroDevelop,
+          ease: animConfig.ease,
+          stagger: 0.06,
+          clearProps: 'opacity',
+        });
+      }
     },
     { scope: heroRef, dependencies: [reducedMotion, ready], revertOnUpdate: true }
   );

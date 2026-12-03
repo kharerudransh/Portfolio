@@ -36,8 +36,12 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
       <div className={`container ${styles.inner}`}>
         <header className={styles.header}>
           <span className="t-label">{featuredWork.frame}</span>
-          <h2 id="featured-work-heading" className="t-section-title" data-reveal-title>
-            {featuredWork.heading}
+          <h2 id="featured-work-heading" className={styles.heading} data-reveal-title>
+            {featuredWork.headingLines.map((line) => (
+              <span key={line} className={styles.headingLine}>
+                {line}
+              </span>
+            ))}
           </h2>
         </header>
 
