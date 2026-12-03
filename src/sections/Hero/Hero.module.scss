@@ -277,3 +277,45 @@
     bottom: 22%;
   }
 }
+// Mobile layout (below 768px): bigger silhouette, no overlapping frame label
+@media (max-width: 767px) {
+  .visualStage {
+    flex: 1;
+    margin-inline: -$space-5;
+    width: calc(100% + 2 * #{$space-5});
+    min-height: 22rem;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .silhouetteWrap {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    max-height: none;
+    transform: translateX(-50%);
+  }
+
+  .silhouette {
+    width: auto;
+    max-width: none;
+    height: min(62svh, 36rem);
+    max-height: none;
+  }
+
+  .displayWord {
+    bottom: 24%;
+    font-size: 16vw;
+  }
+
+  .bottomHud {
+    display: none;
+  }
+}
+// Short phones: slightly smaller silhouette so the head is not cut off
+@media (max-width: 767px) and (max-height: 700px) {
+  .silhouette {
+    height: 54svh;
+  }
+}
