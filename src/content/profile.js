@@ -14,10 +14,12 @@ export const profile = {
   // Keep null until public/resume.pdf is added; Resume CTA stays hidden while null.
   resumeUrl: null,
   about: [
-    "I'm a final-year B.Tech CSE student at JSS Academy of Technical Education, Noida (2023–2027).",
-    'I build full-stack applications with the MERN stack and TypeScript, and add LLM features using LangChain, LangGraph and Gemini.',
-    "I've solved 300+ DSA problems on LeetCode in Java, and I'm Photography Head of my college's Photography Society.",
-    "I'm open to SDE internship and entry-level roles.",
+  "I'm a final-year B.Tech CSE student at JSS Academy of Technical Education, Noida (2023–2027).",
+  "I specialize in full-stack development using the MERN stack, JavaScript and TypeScript, with experience building secure, scalable web applications.",
+  "I build AI-powered applications using LangChain, LangGraph, including multi-agent systems and intelligent tool-calling workflows.",
+  "I've solved 300+ DSA problems on LeetCode using Java.",
+  "I'm passionate about solving real-world problems, exploring new technologies and building impactful products.",
+  "I'm open to SDE internships and entry-level software development opportunities."
   ],
   navLinks: [
     { number: '01', label: 'Work', href: '#work' },
