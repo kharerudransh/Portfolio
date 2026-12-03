@@ -178,7 +178,7 @@
 .leadStatement {
   font-family: $font-heading;
   font-weight: 700;
-  font-size: clamp(2.125rem, 3.8vw, 3.5rem);
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
   line-height: 1.04;
   letter-spacing: -0.028em;
   color: $color-ink;
@@ -187,13 +187,13 @@
 .subline {
   font-family: $font-body;
   font-weight: 400;
-  font-size: 1.0625rem;
+  font-size: 1.5rem;
   line-height: 1.55;
   color: $color-ink-secondary;
-  max-width: 46ch;
+  max-width: 36ch;
 
   @include up($bp-md) {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
   }
 }
 
@@ -202,6 +202,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: $space-3;
+
+  // Fine-tune hero button size
+  zoom: 0.97;
 }
 
 .visualStage {
