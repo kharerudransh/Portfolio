@@ -3,10 +3,10 @@
 import { gsap, ScrollTrigger, SplitText, useGSAP } from '../gsapSetup';
 import { animConfig } from '../config';
 
-export function useHeroDevelop(heroRef, reducedMotion) {
+export function useHeroDevelop(heroRef, reducedMotion, ready = true) {
   useGSAP(
     () => {
-      if (reducedMotion || !heroRef.current) return;
+      if (reducedMotion || !ready || !heroRef.current) return;
       const headline = heroRef.current.querySelector('[data-hero-headline]');
       if (!headline) return;
 
@@ -24,7 +24,7 @@ export function useHeroDevelop(heroRef, reducedMotion) {
         clearProps: 'transform,opacity',
       });
     },
-    { scope: heroRef, dependencies: [reducedMotion], revertOnUpdate: true }
+    { scope: heroRef, dependencies: [reducedMotion, ready], revertOnUpdate: true }
   );
 }
 
@@ -134,25 +134,6 @@ export function useSectionReveals(rootRef, reducedMotion) {
               trigger: container,
               start: animConfig.trigger.timelineStart,
               end: animConfig.trigger.timelineEnd,
-              scrub: true,
-            },
-          }
-        );
-      });
-
-      // 6. Behind the Lens slight parallax
-      const parallaxEls = root.querySelectorAll('[data-parallax]');
-      parallaxEls.forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: animConfig.parallax.lensStartY },
-          {
-            y: animConfig.parallax.lensEndY,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top bottom',
-              end: 'bottom top',
               scrub: true,
             },
           }

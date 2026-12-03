@@ -1,5 +1,5 @@
-// Full-screen numbered navigation menu (01 Work .. 04 Contact) with Motion stagger and keyboard support.
-// Edit menu layout and focus restoration here; animation curves live in animations/motionVariants.js.
+// Full-screen numbered navigation menu (01 Work .. 04 Contact) with Motion stagger, focus trap, and Escape support.
+// Edit menu layout and focus handling here; animation curves live in animations/motionVariants.js.
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../../content/profile';
@@ -14,26 +14,50 @@ export default function Menu({ onNavigate }) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
+  const overlayRef = useRef(null);
   const { menu } = profile.ui;
 
   useEffect(() => {
     if (!isOpen) return undefined;
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key === 'Tab' && overlayRef.current) {
+        const focusables = Array.from(
+          overlayRef.current.querySelectorAll('a[href], button:not([disabled])')
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen]);
 
   const handleLinkClick = (event, href) => {
     event.preventDefault();
+    const wasOpen = isOpen;
     setIsOpen(false);
     if (onNavigate) {
       onNavigate(href);
@@ -41,7 +65,9 @@ export default function Menu({ onNavigate }) {
       const target = document.querySelector(href);
       target?.scrollIntoView();
     }
-    triggerRef.current?.focus();
+    if (wasOpen) {
+      triggerRef.current?.focus();
+    }
   };
 
   return (
@@ -72,6 +98,7 @@ export default function Menu({ onNavigate }) {
         {isOpen && (
           <motion.div
             id="site-menu"
+            ref={overlayRef}
             className={`${styles.overlay} surface-dark`}
             role="dialog"
             aria-modal="true"

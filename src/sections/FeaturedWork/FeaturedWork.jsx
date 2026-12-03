@@ -10,6 +10,7 @@ import Frame from '../../components/Frame/Frame';
 import Button from '../../components/Button/Button';
 import ProjectSwitch from '../../components/ProjectSwitch/ProjectSwitch';
 import FlowDiagram from '../../components/FlowDiagram/FlowDiagram';
+import LivePreviewFrame from '../../components/LivePreviewFrame/LivePreviewFrame';
 import styles from './FeaturedWork.module.scss';
 
 const DevelopImage = lazy(() => import('../../three/DevelopImage'));
@@ -96,7 +97,15 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
                         exit="exit"
                       >
                         <div className={styles.plate}>
-                          {reducedMotion ? (
+                          {project.demoUrl ? (
+                            <LivePreviewFrame
+                              url={project.demoUrl}
+                              title={`${project.title} ${featuredWork.livePreviewSuffix}`}
+                              posterSrc={project.screenshot}
+                              frameNumber={project.frame}
+                              fallbackLabel={featuredWork.screenshotEmptyTitle}
+                            />
+                          ) : reducedMotion ? (
                             staticPlate
                           ) : (
                             <Suspense fallback={staticPlate}>

@@ -9,20 +9,25 @@ Project8MyPortfolio/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── vercel.json                        # Vercel build & immutable asset cache config
 ├── MASTER_PROMPT.md                   # Complete AI handoff & vision specification
 ├── README.md
+├── public/
+│   ├── favicon.svg                    # Darkroom viewfinder SVG favicon
+│   └── og-preview.png                 # 1200x630 social preview card
 └── src/
     ├── main.jsx
     ├── App.jsx                        # Top-level section order and scroll/reveal hooks
     ├── content/                       # Single source of truth for all copy, links, and facts
-    │   ├── profile.js                 # Identity, UI labels, About, Leadership, Contact, Nav
+    │   ├── profile.js                 # Identity, UI labels, About, Contact, Nav
     │   ├── projects.js                # 4 Featured (Print + Negative) & 1 Archive project
-    │   ├── education.js               # Academic contact-sheet timeline (grades omitted)
-    │   └── achievements.js            # LeetCode 300+ & certificates
+    │   └── education.js               # Academic contact-sheet timeline (grades omitted)
     ├── components/                    # Reusable UI building blocks
     │   ├── Button/                    # Action link/button (auto-hides if href/onClick missing)
     │   ├── FlowDiagram/               # Negative-mode architecture flow + stack tags
     │   ├── Frame/                     # Contact-sheet frame with viewfinder corners
+    │   ├── IntroCurtain/              # Entry "Hi" -> "नमस्ते" -> "Welcome" flip curtain before Hero
+    │   ├── LivePreviewFrame/          # Lazy scaled 1280x800 live iframe inside 16:10 plate
     │   ├── Menu/                      # Full-screen numbered navigation overlay
     │   └── ProjectSwitch/             # Keyboard-accessible Print / Negative switch
     ├── sections/                      # Page sections in display order
@@ -30,9 +35,7 @@ Project8MyPortfolio/
     │   ├── About/                     # Expose (Paper): bio paragraphs
     │   ├── FeaturedWork/              # Develop: Clothingg, AIVerdict, SkillGapStudio, Perplexity-FullStack
     │   ├── Archive/                   # Develop Archive: Moodify
-    │   ├── Proof/                     # Fix: LeetCode + certificates
     │   ├── Education/                 # Fix (Paper): contact-sheet timeline
-    │   ├── Lens/                      # Behind the Lens: JSSATE Photography Head
     │   └── Contact/                   # Print: Email, GitHub, LinkedIn, LeetCode
     ├── animations/                    # Lenis + GSAP + Motion orchestration
     │   ├── config.js                  # Centralized durations, easings, staggers, triggers
@@ -41,7 +44,7 @@ Project8MyPortfolio/
     │   └── hooks/
     │       ├── useReducedMotion.js    # Reactive prefers-reduced-motion check
     │       ├── useSmoothScroll.js     # Lenis synced with gsap.ticker & ScrollTrigger
-    │       └── useReveal.js           # Hero develop, SplitText, clip-path, timeline, parallax
+    │       └── useReveal.js           # Hero develop, SplitText, clip-path, timeline
     ├── three/                         # Lazy-loaded Three.js & GLSL shader layer
     │   ├── HeroScene.jsx              # R3F red-lit pointer-reactive film grain
     │   ├── DevelopImage.jsx           # GSAP-driven GLSL dissolve plate renderer
@@ -79,10 +82,9 @@ npm run preview
 
 | To change... | Edit... |
 | --- | --- |
-| Identity, bio, UI copy, email, social links, or leadership text | `src/content/profile.js` |
+| Identity, bio, UI copy, email, or social links | `src/content/profile.js` |
 | Add, remove, or update Featured / Archive projects & Negative flow steps | `src/content/projects.js` |
 | Update education timeline entries | `src/content/education.js` |
-| Update LeetCode summary or certificates | `src/content/achievements.js` |
 | Change colors, fonts, spacing, or breakpoints | `src/styles/_tokens.scss` |
 | Tune or disable animation durations, easings, or scroll triggers | `src/animations/config.js` & `src/animations/hooks/` |
 | Add and show the Resume PDF button | Add `public/resume.pdf` and set `resumeUrl: '/resume.pdf'` in `src/content/profile.js` |

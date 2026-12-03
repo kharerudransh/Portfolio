@@ -1,4 +1,4 @@
-// Lazy-loaded R3F WebGL scene for Hero: red-lit darkroom grain reacting gently to pointer.
+// Lazy-loaded R3F WebGL scene for Hero: red-lit darkroom grain shader plus 3D optical aperture rings.
 // Pauses when off-screen or tab hidden, caps DPR at 1.5, and falls back if WebGL or reduced motion disables it.
 import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -43,7 +43,7 @@ function GrainPlane({ pointerTargetRef }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uPointer: { value: new THREE.Vector2(0.78, 0.72) },
+      uPointer: { value: new THREE.Vector2(0.76, 0.56) },
       uResolution: { value: new THREE.Vector2(size.width, size.height) },
       uInk: { value: readTokenColor('--color-ink') },
       uSafelight: { value: readTokenColor('--color-safelight') },
@@ -67,7 +67,7 @@ function GrainPlane({ pointerTargetRef }) {
   });
 
   return (
-    <mesh scale={[viewport.width, viewport.height, 1]}>
+    <mesh scale={[viewport.width, viewport.height, 1]} position={[0, 0, -0.5]}>
       <planeGeometry args={[1, 1]} />
       <shaderMaterial
         ref={materialRef}
@@ -81,13 +81,75 @@ function GrainPlane({ pointerTargetRef }) {
   );
 }
 
+function OpticalApertureRig({ pointerTargetRef }) {
+  const groupRef = useRef(null);
+  const outerRingRef = useRef(null);
+  const innerRingRef = useRef(null);
+  const { viewport } = useThree();
+
+  const colors = useMemo(
+    () => ({
+      safelight: readTokenColor('--color-safelight'),
+      amber: readTokenColor('--color-amber'),
+      silver: readTokenColor('--color-silver'),
+    }),
+    []
+  );
+
+  const isDesktop = viewport.width > viewport.height * 1.1;
+  const posX = isDesktop ? viewport.width * 0.25 : 0;
+  const posY = isDesktop ? 0.02 : -viewport.height * 0.22;
+  const scaleFactor = Math.min(viewport.width, viewport.height) * (isDesktop ? 0.34 : 0.26);
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (groupRef.current) {
+      const targetRotY = (pointerTargetRef.current.x - 0.5) * 0.45;
+      const targetRotX = -(pointerTargetRef.current.y - 0.5) * 0.35;
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        targetRotY,
+        0.06
+      );
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(
+        groupRef.current.rotation.x,
+        targetRotX,
+        0.06
+      );
+    }
+    if (outerRingRef.current) {
+      outerRingRef.current.rotation.z += dt * 0.12;
+    }
+    if (innerRingRef.current) {
+      innerRingRef.current.rotation.z -= dt * 0.2;
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[posX, posY, 0]} scale={[scaleFactor, scaleFactor, scaleFactor]}>
+      <mesh ref={outerRingRef}>
+        <torusGeometry args={[1.0, 0.012, 12, 72]} />
+        <meshBasicMaterial color={colors.amber} transparent opacity={0.28} />
+      </mesh>
+      <mesh ref={innerRingRef} rotation={[0.35, 0.2, 0]}>
+        <torusGeometry args={[0.72, 0.016, 12, 6]} />
+        <meshBasicMaterial color={colors.safelight} transparent opacity={0.34} />
+      </mesh>
+      <mesh rotation={[-0.25, -0.3, 0.5]}>
+        <torusGeometry args={[0.48, 0.009, 10, 48]} />
+        <meshBasicMaterial color={colors.silver} transparent opacity={0.22} />
+      </mesh>
+    </group>
+  );
+}
+
 export default function HeroScene({ containerRef, reducedMotion, fallback = null }) {
   const [supported] = useState(() => canUseWebGL());
   const [inView, setInView] = useState(true);
   const [tabVisible, setTabVisible] = useState(() =>
     typeof document === 'undefined' ? true : !document.hidden
   );
-  const pointerTargetRef = useRef(new THREE.Vector2(0.78, 0.72));
+  const pointerTargetRef = useRef(new THREE.Vector2(0.76, 0.56));
 
   useEffect(() => {
     if (!supported || reducedMotion) return undefined;
@@ -141,10 +203,11 @@ export default function HeroScene({ containerRef, reducedMotion, fallback = null
           dpr={[1, 1.5]}
           frameloop={isActive ? 'always' : 'never'}
           orthographic
-          camera={{ position: [0, 0, 1], zoom: 1 }}
-          gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
+          camera={{ position: [0, 0, 5], zoom: 120 }}
+          gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
         >
           <GrainPlane pointerTargetRef={pointerTargetRef} />
+          <OpticalApertureRig pointerTargetRef={pointerTargetRef} />
         </Canvas>
       </div>
     </CanvasErrorBoundary>

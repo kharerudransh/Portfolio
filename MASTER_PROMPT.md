@@ -9,7 +9,7 @@ Use this document to understand the project vision, truth constraints, architect
 - **Story Concept ("The Darkroom")**: Rudransh writes full-stack/AI software and heads his college's Photography Society (JSSATE). The site feels like a photographic darkroom where work develops across four chapters:
   1. **Expose** — `Hero` (Ink) & `About` (Paper)
   2. **Develop** — `FeaturedWork` (`Clothingg`, `AIVerdict`, `SkillGapStudio`, `Perplexity-FullStack`) & `Archive` (`Moodify`)
-  3. **Fix** — `Proof` (LeetCode + certificates), `Education` (Paper contact-sheet timeline), `Behind the Lens`
+  3. **Fix** — `Education` (Paper contact-sheet timeline)
   4. **Print** — `Contact`
 - **Visual System (`src/styles/_tokens.scss`)**:
   - **Surfaces**: Ink `#12100E`, Surface `#1C1916`, Paper `#F2EDE4`
@@ -50,23 +50,22 @@ Use this document to understand the project vision, truth constraints, architect
 ---
 
 ## 4. What Is Already Built
-- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` committed at `74e828b`, `Phase 1B + 2` at `02b0790`, Phase 3 pushed).
+- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` at `74e828b`, `Phase 1B + 2` at `02b0790`, Phase 3 & Phase 4 pushed).
+- **Build & Deploy**: `vite.config.js` (split vendor chunks), `vercel.json`, `index.html` (title, meta description, Open Graph, Twitter Card), `public/favicon.svg`, `public/og-preview.png`.
 - **Design System**: `src/styles/{_tokens.scss, _mixins.scss, _typography.scss, global.scss}` (exposes CSS color variables for shaders).
-- **Content Layer**: `src/content/{profile.js, projects.js, education.js, achievements.js}`.
-- **Components**: `Button` (desktop magnetic pull), `Frame` (desktop 3D tilt), `Menu` (Motion stagger overlay), `ProjectSwitch` (Motion sliding indicator), `FlowDiagram` (Motion step stagger + SVG path draw-in).
-- **All 8 Sections**:
-  - `Hero` (`00A // EXPOSE`), `About` (`01 // EXPOSE` on Paper), `FeaturedWork` (`Clothingg`, `AIVerdict`, `SkillGapStudio`, `Perplexity-FullStack` with `Print / Negative` toggle), `Archive` (`Moodify`), `Proof`, `Education` (Paper contact-sheet timeline with scroll-drawn vertical rule, grades hidden), `Lens` (`scrollTrigger` parallax), `Contact` (no form).
+- **Content Layer**: `src/content/{profile.js, projects.js, education.js}`.
+- **Components**: `Button` (desktop magnetic pull), `Frame` (desktop 3D tilt), `IntroCurtain` (entry `"Hi"` white → `"नमस्ते"` orangish → `"Welcome"` white flip curtain on Ink before Hero), `LivePreviewFrame` (lazy scaled 1280×800 live iframe in 16:10 plates), `Menu` (Motion stagger overlay + focus trap), `ProjectSwitch` (Motion sliding indicator, 44px touch target), `FlowDiagram` (Motion step stagger + SVG path draw-in).
+- **All 6 Sections**:
+  - `Hero` (3D WebGL optical aperture rings + interactive Exposure Reel), `About` (`EXPOSE` on Paper), `FeaturedWork` (`Clothingg`, `AIVerdict`, `SkillGapStudio`, `Perplexity-FullStack` with `Print / Negative` toggle & live scaled iframes), `Archive` (`Moodify`), `Education` (Paper contact-sheet timeline with scroll-drawn vertical rule, grades hidden), `Contact` (no form). Note: section numbers, `EXPOSE` in Hero, `FIX` in Education, `PRINT` in Contact, `Problem Solving`, `Certifications`, and `Behind the Lens` were removed per user request.
 - **Animation Core (`src/animations/`)**: `config.js`, `gsapSetup.js`, `motionVariants.js`, `hooks/useReducedMotion.js`, `hooks/useSmoothScroll.js`, `hooks/useReveal.js`.
-- **Three.js & Shaders (`src/three/`)**: `HeroScene.jsx` (lazy-loaded R3F red-lit pointer-reactive grain), `DevelopImage.jsx` (single shared Three.js WebGL context + GSAP `uProgress` dissolve), `shaders/{grain.vert.glsl, grain.frag.glsl, develop.frag.glsl}` with DPR capped at `1.5`, off-screen/hidden-tab pause, and static fallbacks.
+- **Three.js & Shaders (`src/three/`)**: `HeroScene.jsx` (lazy-loaded R3F red-lit pointer-reactive grain + 3D `OpticalApertureRig`), `DevelopImage.jsx` (single shared Three.js WebGL context + GSAP `uProgress` dissolve), `shaders/{grain.vert.glsl, grain.frag.glsl, develop.frag.glsl}` with DPR capped at `1.5`, off-screen/hidden-tab pause, and static fallbacks.
 
 ---
 
-## 5. What Is Left To Build (Remaining Phases)
-
-### Phase 5 — Final Polish & Launch
-- Full responsive audit from `360px` to wide desktop, WCAG AA contrast check, semantic/ARIA/keyboard audit, Lighthouse `90+` performance tuning (including chunk splitting).
-- Add final `<title>`, `<meta name="description">`, Open Graph / Twitter social preview tags, and custom darkroom favicon to `index.html`.
-- Deploy to Vercel and verify live build.
+## 5. Remaining Optional Assets & Vercel Connection
+- All 5 build phases are complete.
+- Connect `https://github.com/kharerudransh/Portfolio` in Vercel dashboard (or run `npx vercel --prod`) to publish live.
+- Add `public/resume.pdf` (+ set `resumeUrl: '/resume.pdf'`), missing GitHub repo URLs (`AIVerdict`, `SkillGapStudio`), project screenshots, or Photography Society photos whenever ready.
 
 ---
 

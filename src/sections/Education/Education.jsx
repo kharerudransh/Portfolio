@@ -17,7 +17,6 @@ export default function Education({ sectionRef }) {
     >
       <div className={`container ${styles.inner}`}>
         <header className={styles.header}>
-          <span className="t-label-paper">{education.frame}</span>
           <h2 id="education-heading" className="t-section-title" data-reveal-title>
             {education.heading}
           </h2>

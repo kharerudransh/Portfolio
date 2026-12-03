@@ -1,5 +1,6 @@
 // Featured and archive project entries plus Negative-mode architecture flow data.
 // Edit project facts, links, screenshots, or flow nodes here; keep strictly factual.
+import clothinggImg from '../assets/images/clothingg.jpg';
 
 export const featuredProjects = [
   {
@@ -11,7 +12,7 @@ export const featuredProjects = [
       'Role-based multi-vendor marketplace with separate Buyer and Seller dashboards, server-calculated cart totals, and Razorpay checkout.',
     codeUrl: 'https://github.com/kharerudransh/CLOTHINGG',
     demoUrl: 'https://clothingg-dun.vercel.app',
-    screenshot: null,
+    screenshot: clothinggImg,
     highlights: [
       'Separate Buyer and Seller dashboards, protected routes, role-based redirects (React Router v7, Redux Toolkit)',
       'JWT in HttpOnly cookies, bcrypt, Google OAuth 2.0 (Passport.js), Nodemailer email verification and password reset, Express Validator',

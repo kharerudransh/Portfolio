@@ -1,0 +1,65 @@
+// Styles for scaled desktop iframe preview and darkroom poster fallback inside 16:10 plates.
+// Edit transition timing and background colors here via _tokens.scss.
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: $color-ink;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-ink;
+}
+
+.posterImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.posterFallback {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: $space-2;
+}
+
+.posterFrame {
+  font-family: $font-heading;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $color-border-dark-strong;
+}
+
+.posterLabel {
+  @include mono-label($color-silver);
+}
+
+.iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  border: 0;
+  transform-origin: top left;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background-color: $color-paper;
+}
+
+.iframeLoaded {
+  opacity: 1;
+}

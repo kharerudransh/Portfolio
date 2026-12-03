@@ -1,4 +1,4 @@
-// Identity, hero copy, about bio, contact links, and leadership facts.
+// Identity, hero copy, about bio, contact links, and UI labels.
 // Edit personal info, links, or resumeUrl here; never hardcode copy in components.
 
 export const profile = {
@@ -19,12 +19,6 @@ export const profile = {
     "I've solved 300+ DSA problems on LeetCode in Java, and I'm Photography Head of my college's Photography Society.",
     "I'm open to SDE internship and entry-level roles.",
   ],
-  leadership: {
-    role: 'Photography Head',
-    organization: 'Photography Society, JSSATE',
-    summary: 'Lead creative projects and manage society members and events.',
-    galleryPhotos: [],
-  },
   navLinks: [
     { number: '01', label: 'Work', href: '#work' },
     { number: '02', label: 'About', href: '#about' },
@@ -33,7 +27,12 @@ export const profile = {
   ],
   ui: {
     skipToContent: 'Skip to main content',
-    brandTag: 'THE DARKROOM',
+
+    intro: {
+      firstWord: 'Hi',
+      secondWord: 'नमस्ते',
+      thirdWord: 'Welcome',
+    },
     menu: {
       openLabel: 'Menu',
       closeLabel: 'Close',
@@ -41,17 +40,18 @@ export const profile = {
       dialogLabel: 'Site navigation',
     },
     hero: {
-      frame: '00A // EXPOSE',
       ctaWork: 'See the work',
       ctaEmail: 'Email',
       ctaResume: 'Resume',
+      reelLabel: 'DEVELOPING REEL',
+      reelAction: 'Inspect frame',
+      scrollCue: 'Scroll to develop',
     },
     about: {
-      frame: '01 // EXPOSE',
       heading: 'About',
     },
     featuredWork: {
-      frame: '02 // DEVELOP',
+      frame: 'DEVELOP',
       heading: 'Selected Work',
       printLabel: 'Print',
       negativeLabel: 'Negative',
@@ -61,28 +61,18 @@ export const profile = {
       stackLabel: 'Stack',
       flowLabel: 'System Flow',
       screenshotEmptyTitle: 'Contact-sheet frame',
+      livePreviewSuffix: 'live preview',
     },
     archive: {
-      frame: '03 // DEVELOP ARCHIVE',
+      frame: 'DEVELOP ARCHIVE',
       heading: 'More Work',
       codeLabel: 'Code',
       demoLabel: 'Live Demo',
     },
-    proof: {
-      frame: '04 // FIX',
-      heading: 'Problem Solving & Certifications',
-      certLabel: 'Verify certificate',
-    },
     education: {
-      frame: '05 // FIX',
       heading: 'Education',
     },
-    lens: {
-      frame: '06 // BEHIND THE LENS',
-      heading: 'Behind the Lens',
-    },
     contact: {
-      frame: '07 // PRINT',
       heading: 'Contact',
       prompt: 'Open to SDE internship and entry-level roles.',
       links: {
@@ -91,7 +81,7 @@ export const profile = {
         linkedinLabel: 'LinkedIn',
         leetcodeLabel: 'LeetCode',
       },
-      footerNote: 'Rudransh Khare — The Darkroom',
+      footerNote: 'Rudransh Khare',
     },
   },
 };

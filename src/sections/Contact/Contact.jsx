@@ -16,7 +16,6 @@ export default function Contact({ sectionRef }) {
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.header}>
-          <span className="t-label">{contact.frame}</span>
           <h2 id="contact-heading" className="t-section-title" data-reveal-title>
             {contact.heading}
           </h2>
