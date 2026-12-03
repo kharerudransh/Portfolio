@@ -4,6 +4,15 @@
 @use 'mixins' as *;
 @use 'typography';
 
+:root {
+  --color-ink: #{$color-ink};
+  --color-surface: #{$color-surface};
+  --color-paper: #{$color-paper};
+  --color-silver: #{$color-silver};
+  --color-safelight: #{$color-safelight};
+  --color-amber: #{$color-amber};
+}
+
 *,
 *::before,
 *::after {

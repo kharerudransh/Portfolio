@@ -1,18 +1,22 @@
-// FeaturedWork section (Develop): renders featured projects vertically with Print / Negative switches.
+// FeaturedWork section (Develop): renders featured projects vertically with Print / Negative switches and shader dissolve.
 // Edit project card layout here; project facts live in src/content/projects.js.
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../../content/profile';
 import { featuredProjects } from '../../content/projects';
 import { switchPanelVariants } from '../../animations/motionVariants';
+import useReducedMotion from '../../animations/hooks/useReducedMotion';
 import Frame from '../../components/Frame/Frame';
 import Button from '../../components/Button/Button';
 import ProjectSwitch from '../../components/ProjectSwitch/ProjectSwitch';
 import FlowDiagram from '../../components/FlowDiagram/FlowDiagram';
 import styles from './FeaturedWork.module.scss';
 
+const DevelopImage = lazy(() => import('../../three/DevelopImage'));
+
 export default function FeaturedWork({ projects = featuredProjects, sectionRef }) {
   const { featuredWork } = profile.ui;
+  const reducedMotion = useReducedMotion();
   const [modes, setModes] = useState(() =>
     Object.fromEntries(projects.map((p) => [p.id, 'print']))
   );
@@ -39,6 +43,20 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
         <div className={styles.list}>
           {projects.map((project) => {
             const mode = modes[project.id] || 'print';
+
+            const staticPlate = project.screenshot ? (
+              <img
+                src={project.screenshot}
+                alt={`${project.title} — ${project.subtitle}`}
+                className={styles.screenshot}
+                loading="lazy"
+              />
+            ) : (
+              <div className={styles.plateFallback}>
+                <span className={styles.plateFrame}>{project.frame}</span>
+                <span className={styles.plateLabel}>{featuredWork.screenshotEmptyTitle}</span>
+              </div>
+            );
 
             return (
               <article
@@ -78,20 +96,22 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
                         exit="exit"
                       >
                         <div className={styles.plate}>
-                          {project.screenshot ? (
-                            <img
-                              src={project.screenshot}
-                              alt={`${project.title} — ${project.subtitle}`}
-                              className={styles.screenshot}
-                              loading="lazy"
-                            />
+                          {reducedMotion ? (
+                            staticPlate
                           ) : (
-                            <div className={styles.plateFallback}>
-                              <span className={styles.plateFrame}>{project.frame}</span>
-                              <span className={styles.plateLabel}>
-                                {featuredWork.screenshotEmptyTitle}
-                              </span>
-                            </div>
+                            <Suspense fallback={staticPlate}>
+                              <DevelopImage
+                                src={project.screenshot}
+                                alt={`${project.title} — ${project.subtitle}`}
+                                frame={project.frame}
+                                label={featuredWork.screenshotEmptyTitle}
+                                reducedMotion={reducedMotion}
+                                className={styles.screenshot}
+                                fallbackClassName={styles.plateFallback}
+                                frameClassName={styles.plateFrame}
+                                labelClassName={styles.plateLabel}
+                              />
+                            </Suspense>
                           )}
                         </div>
 

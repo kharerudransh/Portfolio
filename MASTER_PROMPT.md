@@ -50,26 +50,21 @@ Use this document to understand the project vision, truth constraints, architect
 ---
 
 ## 4. What Is Already Built
-- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` committed at `74e828b`, `Phase 1B + 2` committed at `02b0790`).
-- **Design System**: `src/styles/{_tokens.scss, _mixins.scss, _typography.scss, global.scss}`.
+- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` committed at `74e828b`, `Phase 1B + 2` at `02b0790`, Phase 3 pushed).
+- **Design System**: `src/styles/{_tokens.scss, _mixins.scss, _typography.scss, global.scss}` (exposes CSS color variables for shaders).
 - **Content Layer**: `src/content/{profile.js, projects.js, education.js, achievements.js}`.
 - **Components**: `Button` (desktop magnetic pull), `Frame` (desktop 3D tilt), `Menu` (Motion stagger overlay), `ProjectSwitch` (Motion sliding indicator), `FlowDiagram` (Motion step stagger + SVG path draw-in).
 - **All 8 Sections**:
   - `Hero` (`00A // EXPOSE`), `About` (`01 // EXPOSE` on Paper), `FeaturedWork` (`Clothingg`, `AIVerdict`, `SkillGapStudio`, `Perplexity-FullStack` with `Print / Negative` toggle), `Archive` (`Moodify`), `Proof`, `Education` (Paper contact-sheet timeline with scroll-drawn vertical rule, grades hidden), `Lens` (`scrollTrigger` parallax), `Contact` (no form).
 - **Animation Core (`src/animations/`)**: `config.js`, `gsapSetup.js`, `motionVariants.js`, `hooks/useReducedMotion.js`, `hooks/useSmoothScroll.js`, `hooks/useReveal.js`.
+- **Three.js & Shaders (`src/three/`)**: `HeroScene.jsx` (lazy-loaded R3F red-lit pointer-reactive grain), `DevelopImage.jsx` (single shared Three.js WebGL context + GSAP `uProgress` dissolve), `shaders/{grain.vert.glsl, grain.frag.glsl, develop.frag.glsl}` with DPR capped at `1.5`, off-screen/hidden-tab pause, and static fallbacks.
 
 ---
 
 ## 5. What Is Left To Build (Remaining Phases)
 
-### Phase 4 — Shaders & Three.js
-- Create `src/three/shaders/{grain.vert.glsl, grain.frag.glsl, develop.frag.glsl}`.
-- Create lazy-loaded `src/three/HeroScene.jsx`: red-lit darkroom noise/grain plane reacting gently to pointer movement behind real HTML Hero text.
-- Create `src/three/DevelopImage.jsx`: GLSL noise-threshold dissolve uniform driven by GSAP for Featured Work `Print` plates.
-- Enforce `dpr={[1, 1.5]}`, pause rendering when off-screen or `document.hidden`, static CSS fallback if WebGL fails or `prefers-reduced-motion` is enabled.
-
 ### Phase 5 — Final Polish & Launch
-- Full responsive audit from `360px` to wide desktop, WCAG AA contrast check, semantic/ARIA/keyboard audit, Lighthouse `90+` performance tuning.
+- Full responsive audit from `360px` to wide desktop, WCAG AA contrast check, semantic/ARIA/keyboard audit, Lighthouse `90+` performance tuning (including chunk splitting).
 - Add final `<title>`, `<meta name="description">`, Open Graph / Twitter social preview tags, and custom darkroom favicon to `index.html`.
 - Deploy to Vercel and verify live build.
 

@@ -1,11 +1,23 @@
-// Hero section (Expose): identity, headline, subline, and primary CTAs above the future WebGL layer.
-// Edit Hero layout here; copy and links live in src/content/profile.js.
+// Hero section (Expose): identity, headline, and CTAs above the lazy-loaded Three.js shader canvas.
+// Edit Hero layout here; copy lives in src/content/profile.js and shader lives in src/three/HeroScene.jsx.
+import { Suspense, lazy, useRef } from 'react';
 import { profile } from '../../content/profile';
+import useReducedMotion from '../../animations/hooks/useReducedMotion';
 import Button from '../../components/Button/Button';
 import styles from './Hero.module.scss';
 
+const HeroScene = lazy(() => import('../../three/HeroScene'));
+
 export default function Hero({ sectionRef, onNavigate }) {
+  const localRef = useRef(null);
+  const reducedMotion = useReducedMotion();
   const { hero } = profile.ui;
+
+  const setRefs = (el) => {
+    localRef.current = el;
+    if (typeof sectionRef === 'function') sectionRef(el);
+    else if (sectionRef) sectionRef.current = el;
+  };
 
   const handleWorkClick = (event) => {
     if (!onNavigate) return;
@@ -13,14 +25,27 @@ export default function Hero({ sectionRef, onNavigate }) {
     onNavigate('#work');
   };
 
+  const fallbackWash = <div className={styles.safelightWash} aria-hidden="true" />;
+
   return (
     <section
       id="top"
-      ref={sectionRef}
+      ref={setRefs}
       className={`${styles.hero} surface-dark`}
       aria-labelledby="hero-headline"
     >
-      <div className={styles.safelightWash} aria-hidden="true" />
+      {reducedMotion ? (
+        fallbackWash
+      ) : (
+        <Suspense fallback={fallbackWash}>
+          <HeroScene
+            containerRef={localRef}
+            reducedMotion={reducedMotion}
+            fallback={fallbackWash}
+          />
+        </Suspense>
+      )}
+
       <div className={`container ${styles.inner}`}>
         <div className={styles.topMeta}>
           <span className="t-label">{hero.frame}</span>

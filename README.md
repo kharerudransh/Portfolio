@@ -42,6 +42,13 @@ Project8MyPortfolio/
     │       ├── useReducedMotion.js    # Reactive prefers-reduced-motion check
     │       ├── useSmoothScroll.js     # Lenis synced with gsap.ticker & ScrollTrigger
     │       └── useReveal.js           # Hero develop, SplitText, clip-path, timeline, parallax
+    ├── three/                         # Lazy-loaded Three.js & GLSL shader layer
+    │   ├── HeroScene.jsx              # R3F red-lit pointer-reactive film grain
+    │   ├── DevelopImage.jsx           # GSAP-driven GLSL dissolve plate renderer
+    │   └── shaders/
+    │       ├── grain.vert.glsl
+    │       ├── grain.frag.glsl
+    │       └── develop.frag.glsl
     └── styles/                        # SCSS tokens, mixins, typography, and global styles
         ├── _tokens.scss
         ├── _mixins.scss
