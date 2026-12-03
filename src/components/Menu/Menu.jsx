@@ -1,7 +1,13 @@
-// Full-screen numbered navigation menu (01 Work .. 04 Contact) with keyboard and Escape support.
-// Edit menu layout and focus restoration here; Motion stagger transitions will be added in Phase 3.
+// Full-screen numbered navigation menu (01 Work .. 04 Contact) with Motion stagger and keyboard support.
+// Edit menu layout and focus restoration here; animation curves live in animations/motionVariants.js.
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../../content/profile';
+import {
+  menuOverlayVariants,
+  menuListVariants,
+  menuItemVariants,
+} from '../../animations/motionVariants';
 import styles from './Menu.module.scss';
 
 export default function Menu({ onNavigate }) {
@@ -62,49 +68,65 @@ export default function Menu({ onNavigate }) {
         </div>
       </header>
 
-      {isOpen && (
-        <div
-          id="site-menu"
-          className={`${styles.overlay} surface-dark`}
-          role="dialog"
-          aria-modal="true"
-          aria-label={menu.dialogLabel}
-        >
-          <div className={`container ${styles.overlayInner}`}>
-            <div className={styles.overlayTop}>
-              <span className="t-label">{menu.frame}</span>
-              <button
-                ref={closeRef}
-                type="button"
-                className={styles.closeBtn}
-                onClick={() => {
-                  setIsOpen(false);
-                  triggerRef.current?.focus();
-                }}
-              >
-                {menu.closeLabel}
-              </button>
-            </div>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="site-menu"
+            className={`${styles.overlay} surface-dark`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={menu.dialogLabel}
+            variants={menuOverlayVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          >
+            <div className={`container ${styles.overlayInner}`}>
+              <div className={styles.overlayTop}>
+                <span className="t-label">{menu.frame}</span>
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className={styles.closeBtn}
+                  onClick={() => {
+                    setIsOpen(false);
+                    triggerRef.current?.focus();
+                  }}
+                >
+                  {menu.closeLabel}
+                </button>
+              </div>
 
-            <nav aria-label={menu.dialogLabel}>
-              <ol className={styles.navList}>
-                {profile.navLinks.map((item) => (
-                  <li key={item.href} className={styles.navItem}>
-                    <a
-                      href={item.href}
-                      className={styles.navLink}
-                      onClick={(e) => handleLinkClick(e, item.href)}
+              <nav aria-label={menu.dialogLabel}>
+                <motion.ol
+                  className={styles.navList}
+                  variants={menuListVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                >
+                  {profile.navLinks.map((item) => (
+                    <motion.li
+                      key={item.href}
+                      className={styles.navItem}
+                      variants={menuItemVariants}
                     >
-                      <span className={styles.navNumber}>{item.number}</span>
-                      <span className={styles.navLabel}>{item.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
-        </div>
-      )}
+                      <a
+                        href={item.href}
+                        className={styles.navLink}
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                      >
+                        <span className={styles.navNumber}>{item.number}</span>
+                        <span className={styles.navLabel}>{item.label}</span>
+                      </a>
+                    </motion.li>
+                  ))}
+                </motion.ol>
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

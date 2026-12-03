@@ -1,6 +1,7 @@
 // Top-level section order and smooth-scroll / GSAP reveal wiring for "The Darkroom".
 // Edit section sequence here; all text and project data live in src/content/*.js.
 import { useRef } from 'react';
+import { MotionConfig } from 'motion/react';
 import { profile } from './content/profile';
 import { featuredProjects } from './content/projects';
 import useReducedMotion from './animations/hooks/useReducedMotion';
@@ -26,21 +27,23 @@ export default function App() {
   useSectionReveals(appRef, reducedMotion);
 
   return (
-    <div ref={appRef}>
-      <a href="#main-content" className="skip-link">
-        {profile.ui.skipToContent}
-      </a>
-      <Menu onNavigate={scrollTo} />
-      <main id="main-content">
-        <Hero sectionRef={heroRef} onNavigate={scrollTo} />
-        <About />
-        <FeaturedWork projects={featuredProjects} />
-        <Archive />
-        <Proof />
-        <Education />
-        <Lens />
-      </main>
-      <Contact />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div ref={appRef}>
+        <a href="#main-content" className="skip-link">
+          {profile.ui.skipToContent}
+        </a>
+        <Menu onNavigate={scrollTo} />
+        <main id="main-content">
+          <Hero sectionRef={heroRef} onNavigate={scrollTo} />
+          <About />
+          <FeaturedWork projects={featuredProjects} />
+          <Archive />
+          <Proof />
+          <Education />
+          <Lens />
+        </main>
+        <Contact />
+      </div>
+    </MotionConfig>
   );
 }

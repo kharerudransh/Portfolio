@@ -34,9 +34,10 @@ Project8MyPortfolio/
     │   ├── Education/                 # Fix (Paper): contact-sheet timeline
     │   ├── Lens/                      # Behind the Lens: JSSATE Photography Head
     │   └── Contact/                   # Print: Email, GitHub, LinkedIn, LeetCode
-    ├── animations/                    # Lenis + GSAP ScrollTrigger + SplitText orchestration
+    ├── animations/                    # Lenis + GSAP + Motion orchestration
     │   ├── config.js                  # Centralized durations, easings, staggers, triggers
     │   ├── gsapSetup.js               # One-time GSAP plugin registration
+    │   ├── motionVariants.js          # Shared Motion variants for Menu, Switch, FlowDiagram
     │   └── hooks/
     │       ├── useReducedMotion.js    # Reactive prefers-reduced-motion check
     │       ├── useSmoothScroll.js     # Lenis synced with gsap.ticker & ScrollTrigger

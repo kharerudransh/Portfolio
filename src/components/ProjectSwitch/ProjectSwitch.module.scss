@@ -1,4 +1,4 @@
-// Styling for Print / Negative toggle control with WCAG AA contrast and 44px touch targets.
+// Styling for Print / Negative toggle control with Motion sliding Safelight indicator.
 // Edit button sizing and active indicator colors here using _tokens.scss.
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
@@ -14,6 +14,7 @@
 }
 
 .option {
+  position: relative;
   min-height: 36px;
   padding: $space-2 $space-3;
   border: 0;
@@ -32,8 +33,20 @@
   }
 }
 
-.active {
+.activePill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: $radius-xs;
   background-color: $color-safelight;
+}
+
+.optionText {
+  position: relative;
+  z-index: 1;
+}
+
+.active {
   color: $color-ink;
   font-weight: 600;
 

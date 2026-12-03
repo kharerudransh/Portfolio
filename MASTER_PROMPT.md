@@ -50,24 +50,17 @@ Use this document to understand the project vision, truth constraints, architect
 ---
 
 ## 4. What Is Already Built
-- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` committed at `74e828b`).
+- **Repo & Git**: Initialized in `Project8MyPortfolio`, remote `origin` = `https://github.com/kharerudransh/Portfolio.git` (`Phase 1A` committed at `74e828b`, `Phase 1B + 2` committed at `02b0790`).
 - **Design System**: `src/styles/{_tokens.scss, _mixins.scss, _typography.scss, global.scss}`.
 - **Content Layer**: `src/content/{profile.js, projects.js, education.js, achievements.js}`.
-- **Components**: `Button`, `Frame`, `Menu`, `ProjectSwitch`, `FlowDiagram`.
+- **Components**: `Button` (desktop magnetic pull), `Frame` (desktop 3D tilt), `Menu` (Motion stagger overlay), `ProjectSwitch` (Motion sliding indicator), `FlowDiagram` (Motion step stagger + SVG path draw-in).
 - **All 8 Sections**:
   - `Hero` (`00A // EXPOSE`), `About` (`01 // EXPOSE` on Paper), `FeaturedWork` (`Clothingg`, `AIVerdict`, `SkillGapStudio`, `Perplexity-FullStack` with `Print / Negative` toggle), `Archive` (`Moodify`), `Proof`, `Education` (Paper contact-sheet timeline with scroll-drawn vertical rule, grades hidden), `Lens` (`scrollTrigger` parallax), `Contact` (no form).
-- **Animation Core (`src/animations/`)**: `config.js`, `gsapSetup.js`, `hooks/useReducedMotion.js`, `hooks/useSmoothScroll.js`, `hooks/useReveal.js`.
+- **Animation Core (`src/animations/`)**: `config.js`, `gsapSetup.js`, `motionVariants.js`, `hooks/useReducedMotion.js`, `hooks/useSmoothScroll.js`, `hooks/useReveal.js`.
 
 ---
 
 ## 5. What Is Left To Build (Remaining Phases)
-
-### Phase 3 (Remaining Items)
-- Add `src/animations/motionVariants.js` for shared `Motion` variants.
-- Animate `Menu` open/close and staggered numbered links (`01`–`04`) using `Motion` (`AnimatePresence`).
-- Animate `ProjectSwitch` active tab indicator (`Motion`) and `FlowDiagram` SVG stroke/step draw-in when switching to `Negative` mode.
-- Add desktop-only subtle 3D frame tilt on hover and subtle magnetic pull on `Button` (keeping native cursor visible).
-- Ask user before converting `FeaturedWork` from vertical to a pinned horizontal contact strip on desktop.
 
 ### Phase 4 — Shaders & Three.js
 - Create `src/three/shaders/{grain.vert.glsl, grain.frag.glsl, develop.frag.glsl}`.

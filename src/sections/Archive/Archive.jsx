@@ -35,6 +35,7 @@ export default function Archive({ sectionRef }) {
                 frameNumber={project.frame}
                 tag={project.subtitle}
                 tone="dark"
+                tilt
                 className={styles.frame}
               >
                 <div className={styles.cardBody}>

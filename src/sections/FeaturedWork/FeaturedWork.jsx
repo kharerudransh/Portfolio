@@ -1,8 +1,10 @@
 // FeaturedWork section (Develop): renders featured projects vertically with Print / Negative switches.
 // Edit project card layout here; project facts live in src/content/projects.js.
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { profile } from '../../content/profile';
 import { featuredProjects } from '../../content/projects';
+import { switchPanelVariants } from '../../animations/motionVariants';
 import Frame from '../../components/Frame/Frame';
 import Button from '../../components/Button/Button';
 import ProjectSwitch from '../../components/ProjectSwitch/ProjectSwitch';
@@ -44,7 +46,7 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
                 aria-labelledby={`project-${project.id}`}
                 data-reveal-card
               >
-                <Frame frameNumber={project.frame} tag={project.subtitle} tone="dark">
+                <Frame frameNumber={project.frame} tag={project.subtitle} tone="dark" tilt>
                   <div className={styles.cardTop}>
                     <div className={styles.titleBlock}>
                       <h3 id={`project-${project.id}`} className="t-frame-title">
@@ -55,6 +57,7 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
 
                     <div className={styles.controls}>
                       <ProjectSwitch
+                        projectId={project.id}
                         mode={mode}
                         onChange={(nextMode) => setProjectMode(project.id, nextMode)}
                         printLabel={featuredWork.printLabel}
@@ -64,51 +67,68 @@ export default function FeaturedWork({ projects = featuredProjects, sectionRef }
                     </div>
                   </div>
 
-                  {mode === 'print' ? (
-                    <div className={styles.printView}>
-                      <div className={styles.plate}>
-                        {project.screenshot ? (
-                          <img
-                            src={project.screenshot}
-                            alt={`${project.title} — ${project.subtitle}`}
-                            className={styles.screenshot}
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className={styles.plateFallback}>
-                            <span className={styles.plateFrame}>{project.frame}</span>
-                            <span className={styles.plateLabel}>
-                              {featuredWork.screenshotEmptyTitle}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className={styles.details}>
-                        <p className={`${styles.summary} t-body`}>{project.summary}</p>
-
-                        <div className={styles.highlightsBlock}>
-                          <p className={styles.blockLabel}>
-                            {featuredWork.highlightsLabel}
-                          </p>
-                          <ul className={styles.highlights}>
-                            {project.highlights.map((item) => (
-                              <li key={item} className={styles.highlightItem}>
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
+                  <AnimatePresence mode="wait" initial={false}>
+                    {mode === 'print' ? (
+                      <motion.div
+                        key="print"
+                        className={styles.printView}
+                        variants={switchPanelVariants}
+                        initial="initial"
+                        animate="animate"
+                        exit="exit"
+                      >
+                        <div className={styles.plate}>
+                          {project.screenshot ? (
+                            <img
+                              src={project.screenshot}
+                              alt={`${project.title} — ${project.subtitle}`}
+                              className={styles.screenshot}
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className={styles.plateFallback}>
+                              <span className={styles.plateFrame}>{project.frame}</span>
+                              <span className={styles.plateLabel}>
+                                {featuredWork.screenshotEmptyTitle}
+                              </span>
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <FlowDiagram
-                      flow={project.flow}
-                      stack={project.stack}
-                      flowLabel={featuredWork.flowLabel}
-                      stackLabel={featuredWork.stackLabel}
-                    />
-                  )}
+
+                        <div className={styles.details}>
+                          <p className={`${styles.summary} t-body`}>{project.summary}</p>
+
+                          <div className={styles.highlightsBlock}>
+                            <p className={styles.blockLabel}>
+                              {featuredWork.highlightsLabel}
+                            </p>
+                            <ul className={styles.highlights}>
+                              {project.highlights.map((item) => (
+                                <li key={item} className={styles.highlightItem}>
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="negative"
+                        variants={switchPanelVariants}
+                        initial="initial"
+                        animate="animate"
+                        exit="exit"
+                      >
+                        <FlowDiagram
+                          flow={project.flow}
+                          stack={project.stack}
+                          flowLabel={featuredWork.flowLabel}
+                          stackLabel={featuredWork.stackLabel}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className={styles.cardFooter}>
                     <div className={styles.links}>

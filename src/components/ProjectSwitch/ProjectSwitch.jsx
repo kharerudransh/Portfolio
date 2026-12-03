@@ -1,9 +1,12 @@
-// Accessible Print / Negative switch for featured project frames.
-// Edit toggle behavior or keyboard shortcuts here; Motion indicator will be added in Phase 3.
+// Accessible Print / Negative switch with Motion sliding indicator and ArrowLeft/ArrowRight support.
+// Edit toggle behavior or keyboard shortcuts here; pill spring lives in animations/motionVariants.js.
 import { useRef } from 'react';
+import { motion } from 'motion/react';
+import { switchPillTransition } from '../../animations/motionVariants';
 import styles from './ProjectSwitch.module.scss';
 
 export default function ProjectSwitch({
+  projectId,
   mode,
   onChange,
   printLabel,
@@ -12,6 +15,7 @@ export default function ProjectSwitch({
 }) {
   const printRef = useRef(null);
   const negativeRef = useRef(null);
+  const pillId = `switch-pill-${projectId}`;
 
   const handleKeyDown = (event, targetMode) => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
@@ -40,7 +44,15 @@ export default function ProjectSwitch({
         onClick={() => onChange('print')}
         onKeyDown={(e) => handleKeyDown(e, 'print')}
       >
-        {printLabel}
+        {mode === 'print' && (
+          <motion.span
+            layoutId={pillId}
+            className={styles.activePill}
+            transition={switchPillTransition}
+            aria-hidden="true"
+          />
+        )}
+        <span className={styles.optionText}>{printLabel}</span>
       </button>
       <button
         ref={negativeRef}
@@ -50,7 +62,15 @@ export default function ProjectSwitch({
         onClick={() => onChange('negative')}
         onKeyDown={(e) => handleKeyDown(e, 'negative')}
       >
-        {negativeLabel}
+        {mode === 'negative' && (
+          <motion.span
+            layoutId={pillId}
+            className={styles.activePill}
+            transition={switchPillTransition}
+            aria-hidden="true"
+          />
+        )}
+        <span className={styles.optionText}>{negativeLabel}</span>
       </button>
     </div>
   );

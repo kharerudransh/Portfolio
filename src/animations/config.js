@@ -9,6 +9,14 @@ export const animConfig = {
     aboutLine: 0.65,
     cardWipe: 0.75,
     fadeReveal: 0.55,
+    menuPanel: 0.45,
+    switchView: 0.4,
+    flowDraw: 0.45,
+  },
+  motion: {
+    ease: [0.22, 1, 0.36, 1],
+    magneticMaxPx: 6,
+    tiltMaxDeg: 3.5,
   },
   stagger: {
     heroChars: 0.018,
